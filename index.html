@@ -1,0 +1,3058 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AERO-BIO LIFETIME OS — Perpetual Vegetarian Weight-Loss, Nutrition & Fitness Companion</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Segoe UI"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            forest: '#1B4332',
+            tealbrand: '#0F766E',
+            mint: '#10B981',
+            mintsoft: '#DCFCE7',
+            amberwarm: '#B45309',
+            ambersoft: '#FEF3C7',
+            royal: '#1D4ED8',
+            royalsoft: '#DBEAFE',
+            violetbrand: '#7E22CE',
+            violetsoft: '#F3E8FF',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: linear-gradient(135deg, #F5FAF7 0%, #F8FAFC 45%, #EFF8F4 100%);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(15, 118, 110, 0.13);
+      --glass-shadow: 0 8px 30px -6px rgba(27, 67, 50, 0.07), 0 2px 8px -2px rgba(15, 118, 110, 0.05);
+    }
+
+    html, body {
+      background: var(--bg-canvas);
+      background-attachment: fixed;
+      color: #0F172A;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle luminous mesh orbs in light mode */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.06) 0%, transparent 38%),
+        radial-gradient(circle at 75% 85%, rgba(15, 118, 110, 0.07) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .pearl-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 1rem;
+    }
+
+    .pearl-header {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle light scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.7);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 118, 110, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(15, 118, 110, 0.45);
+    }
+
+    .nav-btn {
+      transition: all 0.18s ease;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #1B4332 0%, #0F766E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(15, 118, 110, 0.35);
+    }
+    .nav-btn:not(.active):hover {
+      background: rgba(15, 118, 110, 0.08);
+      color: #1B4332;
+    }
+
+    .subtab-btn {
+      transition: all 0.15s ease;
+    }
+    .subtab-btn.active {
+      background: #0F766E;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -2px rgba(15, 118, 110, 0.3);
+    }
+
+    .input-pearl {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: 0.625rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.875rem;
+      color: #0F172A;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-pearl:focus {
+      outline: none;
+      border-color: #0F766E;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Heatmap tile styling */
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-flow: column;
+      gap: 3px;
+    }
+    .heatmap-tile {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .heatmap-tile:hover {
+      transform: scale(1.35);
+      z-index: 10;
+    }
+
+    @media (max-width: 1023px) {
+      .main-content-pad {
+        padding-bottom: 5.5rem;
+      }
+    }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- TOP LUMINOUS HEADER BAR -->
+  <header class="pearl-header sticky top-0 z-40 w-full">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Brand + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <button id="btn-mobile-drawer" class="lg:hidden p-2 rounded-xl bg-emerald-50 text-forest hover:bg-emerald-100 transition" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-forest to-tealbrand flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+          AB
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-forest flex items-center gap-1.5">
+            AERO-BIO LIFETIME OS
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-mintsoft text-forest border border-emerald-200">v9.xlsx Native</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Perpetual Vegetarian Weight-Loss, Nutrition &amp; Fitness Companion</div>
+        </div>
+      </div>
+
+      <!-- Center: Active Cycle Pill -->
+      <div id="header-cycle-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-teal-200/70 shadow-sm text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="pill-year-label" class="text-forest">Year 1 (2026–2027)</span>
+        <span class="text-slate-300">|</span>
+        <span id="pill-goal-mode" class="px-2 py-0.5 rounded-full bg-mintsoft text-forest text-[11px]">Fat Loss (Cut)</span>
+        <button onclick="openRolloverModal()" class="ml-1 px-2 py-0.5 rounded-full bg-royalsoft text-royal hover:bg-blue-200 transition text-[11px] font-bold" title="Close current year &amp; roll forward +1 year">
+          +1 Yr
+        </button>
+      </div>
+
+      <!-- Right: Native .XLSX Sync & Persistence Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <input type="file" id="xlsx-file-input" accept=".xlsx,.xls" class="hidden" onchange="handleXlsxImport(event)" />
+        <button onclick="document.getElementById('xlsx-file-input').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-forest border border-emerald-200 text-xs font-bold transition shadow-sm" title="Import Lifetime_Vegetarian_Weight_Loss_and_Nutrition_Planner-v9.xlsx">
+          <svg class="w-4 h-4 text-tealbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>Import .xlsx</span>
+        </button>
+        <button onclick="exportToXlsx()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-forest to-tealbrand hover:opacity-95 text-white text-xs font-bold transition shadow-sm" title="Export full 365-day workbook to .xlsx">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Export .xlsx</span>
+        </button>
+        <div class="relative">
+          <button onclick="toggleToolsMenu()" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="Backup, Restore &amp; Reset">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          </button>
+          <div id="tools-dropdown" class="hidden absolute right-0 mt-2 w-52 pearl-card p-1.5 z-50 text-xs font-semibold">
+            <button onclick="exportJsonBackup(); toggleToolsMenu();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">💾 Download JSON Backup</button>
+            <button onclick="document.getElementById('json-file-input').click(); toggleToolsMenu();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">📂 Restore JSON Backup</button>
+            <input type="file" id="json-file-input" accept=".json" class="hidden" onchange="handleJsonImport(event)" />
+            <hr class="my-1 border-slate-200" />
+            <button onclick="openResetModal(); toggleToolsMenu();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-amber-50 text-amberwarm flex items-center gap-2">🔄 Reset Sample Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SHELL: SIDEBAR + CONTENT -->
+  <div class="max-w-[1600px] mx-auto flex relative">
+
+    <!-- DESKTOP LEFT SIDEBAR -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-64 shrink-0 sticky top-[61px] h-[calc(100vh-61px)] p-3.5 border-r border-teal-900/10 bg-white/55 backdrop-blur-md overflow-y-auto">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">Lifetime Modules</div>
+      <nav id="sidebar-nav" class="space-y-1.5 flex-1">
+        <!-- Populated by JS -->
+      </nav>
+      <div class="mt-4 p-3 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70 text-xs">
+        <div class="font-bold text-forest mb-1">Auto-Saved Locally</div>
+        <div class="text-slate-600 text-[11px] leading-relaxed">All edits sync instantly to browser storage and export cleanly to 365-day <span class="font-semibold text-tealbrand">.xlsx</span> format.</div>
+      </div>
+    </aside>
+
+    <!-- MOBILE DRAWER OVERLAY -->
+    <div id="mobile-drawer-overlay" class="fixed inset-0 bg-slate-900/20 backdrop-blur-xs z-50 hidden lg:hidden" onclick="closeMobileDrawer()">
+      <div class="w-72 max-w-[85vw] h-full bg-white/95 backdrop-blur-xl p-4 shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
+          <div class="font-extrabold text-forest text-base">AERO-BIO LIFETIME OS</div>
+          <button onclick="closeMobileDrawer()" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">✕</button>
+        </div>
+        <nav id="mobile-drawer-nav" class="space-y-1.5 flex-1 overflow-y-auto"></nav>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="app-content" class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 main-content-pad">
+      <!-- Active Module renders here -->
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM QUICK NAVIGATION BAR -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 pearl-header border-t border-teal-900/10 px-1 py-1.5 flex items-center justify-around">
+    <!-- Populated by JS -->
+  </nav>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-5 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- MODAL CONTAINER (NEVER USES alert/confirm) -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/25 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeModal()">
+    <div id="modal-box" class="pearl-card bg-white max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <!-- Dynamic Modal Content -->
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   AERO-BIO LIFETIME OS — CORE DATA, STATE, ENGINE & UI
+   Engineered natively for Lifetime_Vegetarian_Weight_Loss_and_Nutrition_Planner-v9.xlsx
+   ============================================================================ */
+
+const STORAGE_KEY = 'aero_bio_lifetime_os_v9_state';
+const chartInstances = {};
+
+// ----------------------------------------------------------------------------
+// 1. STATIC REFERENCE DATA (45 FOODS, GUJARATI MENU, RECIPES, WORKOUTS, ETC.)
+// ----------------------------------------------------------------------------
+
+const MODULES = [
+  { id: 'dashboard', label: 'Executive Dashboard', short: 'Home', icon: '📊' },
+  { id: 'daily', label: 'Daily Logger & 365-Day', short: 'Daily', icon: '📅' },
+  { id: 'calculators', label: 'Controls, Calculators & Labs', short: 'Labs', icon: '🧬' },
+  { id: 'nutrition', label: 'Gujarati Menu & Meal Builder', short: 'Meals', icon: '🥗' },
+  { id: 'workouts', label: 'Workouts, PRs & 18 Badges', short: 'Fit', icon: '🏋️' },
+  { id: 'analytics', label: 'Analytics, Heatmap & Archive', short: 'Stats', icon: '📈' },
+  { id: 'budget', label: 'Budget, Grocery & Protein ₹', short: 'Budget', icon: '💰' }
+];
+
+// 45-Item Indian Vegetarian Food Database (per 100g / 100ml)
+const FOOD_DATABASE = [
+  { name: 'Soya Chunks (Dry)', cat: 'Protein', kcal: 345, pro: 52.0, carb: 33.0, fat: 0.5, fib: 13.0, sug: 0.0, sod: 12 },
+  { name: 'Tofu (Firm)', cat: 'Protein', kcal: 76, pro: 8.0, carb: 1.9, fat: 4.8, fib: 0.3, sug: 0.6, sod: 7 },
+  { name: 'Low-Fat Paneer', cat: 'Dairy', kcal: 180, pro: 20.0, carb: 4.0, fat: 9.0, fib: 0.0, sug: 2.0, sod: 22 },
+  { name: 'Hung Curd (Low-Fat)', cat: 'Dairy', kcal: 95, pro: 10.0, carb: 6.0, fat: 3.0, fib: 0.0, sug: 4.5, sod: 45 },
+  { name: 'Toned Milk', cat: 'Dairy', kcal: 58, pro: 3.1, carb: 4.8, fat: 3.0, fib: 0.0, sug: 4.8, sod: 44 },
+  { name: 'Masala Chaas (Buttermilk)', cat: 'Dairy', kcal: 24, pro: 1.4, carb: 2.2, fat: 1.0, fib: 0.1, sug: 1.8, sod: 140 },
+  { name: 'Moong Dal (Yellow, Dry)', cat: 'Legumes', kcal: 347, pro: 24.0, carb: 60.0, fat: 1.2, fib: 16.0, sug: 2.0, sod: 15 },
+  { name: 'Green Moong Sprouts', cat: 'Legumes', kcal: 30, pro: 3.0, carb: 5.9, fat: 0.2, fib: 1.8, sug: 1.2, sod: 6 },
+  { name: 'Besan (Chickpea Flour)', cat: 'Legumes', kcal: 387, pro: 22.0, carb: 58.0, fat: 6.7, fib: 10.8, sug: 4.0, sod: 24 },
+  { name: 'Roasted Chana (Dalia)', cat: 'Snacks', kcal: 369, pro: 20.5, carb: 58.0, fat: 5.5, fib: 12.2, sug: 2.5, sod: 35 },
+  { name: 'Tuvar / Arhar Dal (Dry)', cat: 'Legumes', kcal: 343, pro: 22.3, carb: 62.8, fat: 1.5, fib: 15.0, sug: 1.8, sod: 17 },
+  { name: 'Rajma (Kidney Beans, Dry)', cat: 'Legumes', kcal: 333, pro: 23.6, carb: 60.0, fat: 0.8, fib: 15.2, sug: 2.1, sod: 12 },
+  { name: 'Kabuli Chana (Dry)', cat: 'Legumes', kcal: 364, pro: 19.0, carb: 61.0, fat: 6.0, fib: 17.0, sug: 4.8, sod: 24 },
+  { name: 'Kala Chana (Dry)', cat: 'Legumes', kcal: 360, pro: 20.0, carb: 61.0, fat: 5.3, fib: 16.5, sug: 3.0, sod: 20 },
+  { name: 'Masoor Dal (Dry)', cat: 'Legumes', kcal: 352, pro: 24.6, carb: 63.0, fat: 1.1, fib: 10.7, sug: 2.0, sod: 6 },
+  { name: 'Rolled Oats', cat: 'Grains', kcal: 389, pro: 16.9, carb: 66.3, fat: 6.9, fib: 10.6, sug: 0.9, sod: 2 },
+  { name: 'Jowar Atta (Sorghum)', cat: 'Grains', kcal: 349, pro: 10.4, carb: 72.6, fat: 1.9, fib: 9.7, sug: 1.0, sod: 7 },
+  { name: 'Bajra Atta (Pearl Millet)', cat: 'Grains', kcal: 361, pro: 11.6, carb: 67.5, fat: 5.0, fib: 11.5, sug: 1.2, sod: 10 },
+  { name: 'Whole Wheat Atta', cat: 'Grains', kcal: 340, pro: 12.1, carb: 71.2, fat: 1.7, fib: 12.5, sug: 0.4, sod: 5 },
+  { name: 'Brown Rice (Cooked)', cat: 'Grains', kcal: 111, pro: 2.6, carb: 23.0, fat: 0.9, fib: 1.8, sug: 0.4, sod: 5 },
+  { name: 'Quinoa (Cooked)', cat: 'Grains', kcal: 120, pro: 4.4, carb: 21.3, fat: 1.9, fib: 2.8, sug: 0.9, sod: 7 },
+  { name: 'Poha (Flattened Rice, Dry)', cat: 'Grains', kcal: 346, pro: 6.6, carb: 77.3, fat: 1.2, fib: 2.2, sug: 0.5, sod: 11 },
+  { name: 'Methi Thepla (1 pc ~45g)', cat: 'Gujarati', kcal: 245, pro: 7.5, carb: 38.0, fat: 7.2, fib: 5.2, sug: 1.2, sod: 310 },
+  { name: 'Khaman Dhokla (Steamed)', cat: 'Gujarati', kcal: 152, pro: 6.2, carb: 24.5, fat: 3.1, fib: 3.4, sug: 3.5, sod: 340 },
+  { name: 'Dudhi-Oats Muthia (Steamed)', cat: 'Gujarati', kcal: 135, pro: 5.8, carb: 22.0, fat: 2.6, fib: 4.5, sug: 1.5, sod: 260 },
+  { name: 'Gujarati Handvo (Baked)', cat: 'Gujarati', kcal: 178, pro: 7.8, carb: 26.5, fat: 4.5, fib: 4.8, sug: 2.0, sod: 290 },
+  { name: 'Moong Dal Pudla (Chilla)', cat: 'Gujarati', kcal: 148, pro: 8.6, carb: 21.0, fat: 3.2, fib: 4.2, sug: 1.0, sod: 220 },
+  { name: 'Dudhi / Lauki (Bottle Gourd)', cat: 'Vegetables', kcal: 15, pro: 0.6, carb: 3.4, fat: 0.1, fib: 1.2, sug: 1.5, sod: 2 },
+  { name: 'Palak (Spinach)', cat: 'Vegetables', kcal: 23, pro: 2.9, carb: 3.6, fat: 0.4, fib: 2.2, sug: 0.4, sod: 79 },
+  { name: 'Methi Leaves (Fenugreek)', cat: 'Vegetables', kcal: 49, pro: 4.4, carb: 6.0, fat: 0.9, fib: 4.0, sug: 0.5, sod: 76 },
+  { name: 'Ringan / Brinjal (Eggplant)', cat: 'Vegetables', kcal: 25, pro: 1.0, carb: 5.9, fat: 0.2, fib: 3.0, sug: 3.5, sod: 2 },
+  { name: 'Cucumber (Kheera)', cat: 'Vegetables', kcal: 15, pro: 0.7, carb: 3.6, fat: 0.1, fib: 0.5, sug: 1.7, sod: 2 },
+  { name: 'Tomato', cat: 'Vegetables', kcal: 18, pro: 0.9, carb: 3.9, fat: 0.2, fib: 1.2, sug: 2.6, sod: 5 },
+  { name: 'Onion', cat: 'Vegetables', kcal: 40, pro: 1.1, carb: 9.3, fat: 0.1, fib: 1.7, sug: 4.2, sod: 4 },
+  { name: 'Guava (Amrood)', cat: 'Fruits', kcal: 68, pro: 2.6, carb: 14.3, fat: 1.0, fib: 5.4, sug: 8.9, sod: 2 },
+  { name: 'Papaya (Ripe)', cat: 'Fruits', kcal: 43, pro: 0.5, carb: 10.8, fat: 0.3, fib: 1.7, sug: 7.8, sod: 8 },
+  { name: 'Apple', cat: 'Fruits', kcal: 52, pro: 0.3, carb: 13.8, fat: 0.2, fib: 2.4, sug: 10.4, sod: 1 },
+  { name: 'Peanuts (Roasted)', cat: 'Nuts/Seeds', kcal: 567, pro: 25.8, carb: 16.1, fat: 49.2, fib: 8.5, sug: 4.7, sod: 18 },
+  { name: 'Almonds (Soaked)', cat: 'Nuts/Seeds', kcal: 579, pro: 21.2, carb: 21.6, fat: 49.9, fib: 12.5, sug: 4.4, sod: 1 },
+  { name: 'Makhana (Roasted Fox Nuts)', cat: 'Snacks', kcal: 347, pro: 9.7, carb: 76.9, fat: 0.1, fib: 7.6, sug: 0.5, sod: 5 },
+  { name: 'Chia Seeds', cat: 'Nuts/Seeds', kcal: 486, pro: 16.5, carb: 42.1, fat: 30.7, fib: 34.4, sug: 0.0, sod: 16 },
+  { name: 'Flax Seeds (Alsi)', cat: 'Nuts/Seeds', kcal: 534, pro: 18.3, carb: 28.9, fat: 42.2, fib: 27.3, sug: 1.6, sod: 30 },
+  { name: 'Whey / Plant Protein Isolate', cat: 'Protein', kcal: 380, pro: 80.0, carb: 6.0, fat: 3.0, fib: 1.5, sug: 1.5, sod: 180 },
+  { name: 'Cold-Pressed Groundnut Oil', cat: 'Fats', kcal: 884, pro: 0.0, carb: 0.0, fat: 100.0, fib: 0.0, sug: 0.0, sod: 0 },
+  { name: 'Desi Cow Ghee', cat: 'Fats', kcal: 900, pro: 0.0, carb: 0.0, fat: 100.0, fib: 0.0, sug: 0.0, sod: 0 }
+];
+
+// 7-Day Rotating Gujarati & Kathiyawadi Menu
+const GUJARATI_WEEKLY_MENU = [
+  {
+    day: 'Monday', early: 'Warm Jeera-Lemon Water + 5 Soaked Almonds',
+    breakfast: 'Moong Dal Pudla (2) + Mint Chutney + 1 Cup Chaas',
+    lunch: '2 Jowar Rotla + Palak-Tofu Sabzi + Tuvar Dal + Cucumber Salad',
+    snack: 'Roasted Chana (30g) + Green Tea',
+    dinner: 'Steamed Dudhi-Oats Muthia (180g) + Bowl of Veg Dal Soup',
+    kcal: 1510, pro: 78, tip: 'Use minimal tadka oil (1 tsp max) on Muthia to save 120 kcal.'
+  },
+  {
+    day: 'Tuesday', early: 'Methi-Seed Water + 1 Walnut',
+    breakfast: 'Steamed Khaman Dhokla (150g, zero sugar tadka) + Sprouts Bowl',
+    lunch: '2 Whole Wheat Phulkas + Soya Chunk Bhurji + Masala Chaas + Salad',
+    snack: '1 Guava + Roasted Makhana (25g)',
+    dinner: 'Kathiyawadi Bajra Rotlo (1.5) + Ringan no Olo + Moong Dal',
+    kcal: 1530, pro: 82, tip: 'Skip sugar in Dhokla tempering; add extra curry leaves & green chili.'
+  },
+  {
+    day: 'Wednesday', early: 'Warm Cinnamon Water + 5 Almonds',
+    breakfast: 'Oats-Besan Chilla (2) + Hung Curd Dip',
+    lunch: 'Gujarati Mini Thali: 2 Phulka + Kala Chana + Bhindi + Kachumber + Chaas',
+    snack: 'Green Moong Sprouts Chaat (100g) + Lemon',
+    dinner: 'Baked Vegetable Handvo (160g) + Cucumber Raita',
+    kcal: 1495, pro: 76, tip: 'Bake or air-fry Handvo instead of deep-pan oil frying.'
+  },
+  {
+    day: 'Thursday', early: 'Jeera-Ajwain Water + 1 tsp Chia Seeds',
+    breakfast: 'Methi Thepla (2, low oil) + Low-Fat Curd (120g)',
+    lunch: 'Brown Rice Khichdi + Soya-Palak Kadhi + Roasted Papad + Salad',
+    snack: 'Roasted Peanuts (20g) + Black Coffee / Green Tea',
+    dinner: 'Grilled Low-Fat Paneer Tikka (120g) + Clear Tomato-Lauki Soup',
+    kcal: 1525, pro: 81, tip: 'Roll Thepla with grated dudhi + methi to boost fiber & volume.'
+  },
+  {
+    day: 'Friday', early: 'Warm Lemon Water + 5 Soaked Almonds',
+    breakfast: 'High-Protein Vegetable Poha (with 30g Soya Granules) + Chaas',
+    lunch: '2 Jowar Rotla + Rajma Masala (1 bowl) + Cabbage-Carrot Salad',
+    snack: 'Papaya Bowl (150g) + 1 tbsp Flaxseed Powder',
+    dinner: 'Moong Dal-Oats Khichdi + Roasted Lauki Raita',
+    kcal: 1515, pro: 77, tip: 'Mixing soya granules into Poha doubles protein without changing taste.'
+  },
+  {
+    day: 'Saturday', early: 'Warm Methi Water + 5 Almonds',
+    breakfast: 'Sprouted Moong-Paneer Bhurji + 1 Multigrain Toast',
+    lunch: '2 Phulka + Chole (low oil) + Cucumber-Onion Salad + Chaas',
+    snack: 'Roasted Chana (30g) + 1 Apple',
+    dinner: 'Bajra Rotlo (1) + Mixed Veg Kathiyawadi Sabzi + Bowl of Dal',
+    kcal: 1540, pro: 80, tip: 'Keep Saturday social meals portion-controlled with a salad starter.'
+  },
+  {
+    day: 'Sunday', early: 'Warm Jeera Water + 1 tsp Chia Seeds',
+    breakfast: 'Stuffed Tofu-Methi Paratha (1.5, 1 tsp ghee) + Low-Fat Curd',
+    lunch: 'Gujarati Sunday Light Thali: 2 Phulka + Undhiyu (steamed/low-oil) + Dal + Chaas',
+    snack: 'Roasted Makhana (30g) + Herbal Tea',
+    dinner: 'High-Protein Moong Dal Soup + Stir-Fried Veggies & Tofu (100g)',
+    kcal: 1485, pro: 79, tip: 'Light Sunday dinner resets digestion for Monday morning weigh-in.'
+  }
+];
+
+// Curated Budget Indian Recipes (Under ₹45/serving)
+const RECIPES_DB = [
+  { name: 'Moong Dal & Palak Pudla', meal: 'Breakfast', region: 'Gujarati', cost: 24, pro: 18, kcal: 290, time: 15 },
+  { name: 'Steamed Dudhi-Oats Muthia', meal: 'Dinner', region: 'Gujarati', cost: 22, pro: 14, kcal: 265, time: 20 },
+  { name: 'Zero-Sugar Khaman Dhokla', meal: 'Breakfast', region: 'Gujarati', cost: 20, pro: 13, kcal: 240, time: 20 },
+  { name: 'Bajra Rotlo & Ringan no Olo', meal: 'Dinner', region: 'Kathiyawadi', cost: 28, pro: 15, kcal: 360, time: 25 },
+  { name: 'Soya Chunk Bhurji Masala', meal: 'Lunch/Dinner', region: 'North Indian', cost: 26, pro: 32, kcal: 310, time: 15 },
+  { name: 'Baked Lauki-Dal Handvo', meal: 'Dinner', region: 'Gujarati', cost: 29, pro: 17, kcal: 320, time: 30 },
+  { name: 'Low-Oil Methi Thepla + Curd', meal: 'Breakfast', region: 'Gujarati', cost: 25, pro: 16, kcal: 340, time: 15 },
+  { name: 'High-Protein Soya Poha', meal: 'Breakfast', region: 'West Indian', cost: 22, pro: 21, kcal: 315, time: 12 },
+  { name: 'Kala Chana Kathiyawadi Chaat', meal: 'Snack', region: 'Kathiyawadi', cost: 18, pro: 14, kcal: 230, time: 10 },
+  { name: 'Palak-Tofu Low-Oil Sabzi', meal: 'Lunch/Dinner', region: 'North Indian', cost: 38, pro: 22, kcal: 280, time: 20 },
+  { name: 'Green Moong Sprouts Bhel', meal: 'Snack', region: 'Gujarati', cost: 15, pro: 12, kcal: 195, time: 8 },
+  { name: 'Oats-Besan Veggie Chilla', meal: 'Breakfast', region: 'North Indian', cost: 20, pro: 16, kcal: 285, time: 12 },
+  { name: 'Low-Fat Paneer Tikka Skillet', meal: 'Dinner', region: 'North Indian', cost: 42, pro: 26, kcal: 295, time: 18 },
+  { name: 'Gujarati Dal & Brown Rice', meal: 'Lunch/Dinner', region: 'Gujarati', cost: 26, pro: 15, kcal: 370, time: 25 },
+  { name: 'Roasted Chana & Peanut Trail', meal: 'Snack', region: 'Pan-Indian', cost: 14, pro: 11, kcal: 210, time: 2 },
+  { name: 'Masala Chaas & Flaxseed Cooler', meal: 'Snack', region: 'Gujarati', cost: 12, pro: 6, kcal: 95, time: 3 },
+  { name: 'Rajma-Quinoa Power Bowl', meal: 'Lunch/Dinner', region: 'North Indian', cost: 36, pro: 20, kcal: 380, time: 25 },
+  { name: 'Makhana Peri-Peri Crunch', meal: 'Snack', region: 'North Indian', cost: 28, pro: 6, kcal: 165, time: 8 },
+  { name: 'Jowar Bhakri & Lehsun Chutney', meal: 'Lunch/Dinner', region: 'Kathiyawadi', cost: 20, pro: 10, kcal: 290, time: 15 },
+  { name: 'Hung Curd Cucumber Raita Bowl', meal: 'Snack', region: 'Pan-Indian', cost: 22, pro: 13, kcal: 140, time: 5 },
+  { name: 'Moong Dal-Oats Comfort Khichdi', meal: 'Dinner', region: 'Gujarati', cost: 24, pro: 17, kcal: 330, time: 20 },
+  { name: 'Tofu-Veggie Stir Fry', meal: 'Dinner', region: 'Fusion', cost: 39, pro: 21, kcal: 260, time: 15 },
+  { name: 'Soya-Palak Gujarati Kadhi', meal: 'Lunch/Dinner', region: 'Gujarati', cost: 25, pro: 20, kcal: 245, time: 20 },
+  { name: 'Besan-Sprouts Uttapam', meal: 'Breakfast', region: 'South/West', cost: 21, pro: 16, kcal: 275, time: 15 }
+];
+
+const FOOD_SWAPS = [
+  { from: 'Fafda-Jalebi Breakfast (580 kcal)', to: 'Steamed Khaman + Sprouts (240 kcal)', saveKcal: 340, freqPerMonth: 8 },
+  { from: 'Fried Ganthiya / Sev Tea Snack (320 kcal)', to: 'Roasted Chana 30g + Green Tea (110 kcal)', saveKcal: 210, freqPerMonth: 20 },
+  { from: 'Full-Cream Sweetened Chai (2 cups, 240 kcal)', to: 'Toned Milk Stevia/Unsweetened Chai (90 kcal)', saveKcal: 150, freqPerMonth: 30 },
+  { from: 'Oil-Rich Restaurant Paneer (520 kcal)', to: 'Home Low-Fat Paneer / Tofu Bhurji (260 kcal)', saveKcal: 260, freqPerMonth: 8 },
+  { from: 'Sweetened Gujarati Dal + White Rice (490 kcal)', to: 'Zero-Sugar Dal + Jowar Rotlo (340 kcal)', saveKcal: 150, freqPerMonth: 20 },
+  { from: 'Fried Puris / Parathas (460 kcal)', to: 'Dry-Roasted Methi Thepla / Phulka (240 kcal)', saveKcal: 220, freqPerMonth: 12 }
+];
+
+// 7-Day Zero-Equipment Home Workout Split
+const WORKOUT_SPLIT = [
+  { day: 'Monday', type: 'Full Body Foundation', routine: 'Squats, Incline Push-Ups, Glute Bridges, Plank, Jumping Jacks', duration: 35, burn: 260 },
+  { day: 'Tuesday', type: 'Lower Body & Glutes', routine: 'Reverse Lunges, Sumo Squats, Wall Sit, Calf Raises, Step-Ups', duration: 35, burn: 275 },
+  { day: 'Wednesday', type: 'Active Recovery Walk', routine: '45-min Brisk Outdoor Walk + 10-min Desk Mobility Stretch', duration: 45, burn: 220 },
+  { day: 'Thursday', type: 'Upper Body & Core', routine: 'Push-Ups, Chair Tricep Dips, Superman Hold, Dead Bug, Side Plank', duration: 35, burn: 245 },
+  { day: 'Friday', type: 'Cardio & Fat Burn HIIT', routine: 'High Knees, Mountain Climbers, Step-Back Burpees, Shadow Boxing', duration: 30, burn: 310 },
+  { day: 'Saturday', type: 'Full-Body Endurance', routine: 'Circuit x3: Squats, Push-Ups, Lunges, Plank, Fast March', duration: 40, burn: 295 },
+  { day: 'Sunday', type: 'Rest & Mobility', routine: 'Light Stroll + 15-min Full Body Yoga & Deep Breathing', duration: 20, burn: 90 }
+];
+
+const MOBILITY_DRILLS = [
+  { name: 'Cat-Cow Spinal Wave', target: 'Spine & Back', duration: '60 sec', benefit: 'Relieves desk stiffness' },
+  { name: 'World’s Greatest Stretch', target: 'Hips & Thoracic', duration: '45 sec/side', benefit: 'Opens hip flexors & chest' },
+  { name: 'Thoracic Open-Book', target: 'Upper Back', duration: '45 sec/side', benefit: 'Fixes rounded shoulders' },
+  { name: 'Deep Malasana Squat Hold', target: 'Hips & Ankles', duration: '60 sec', benefit: 'Improves squat depth & digestion' },
+  { name: 'Wall Angels', target: 'Shoulders', duration: '12 reps', benefit: 'Posture alignment' },
+  { name: 'Standing Hamstring Scoop', target: 'Hamstrings', duration: '10/side', benefit: 'Reduces lower back pull' },
+  { name: '90/90 Hip Switches', target: 'Hip Rotators', duration: '60 sec', benefit: 'Boosts walking & running stride' },
+  { name: 'Child’s Pose Side Reach', target: 'Lats & Spine', duration: '45 sec/side', benefit: 'Decompresses lumbar spine' },
+  { name: 'Cobra Chest Opener', target: 'Abs & Chest', duration: '45 sec', benefit: 'Counteracts sitting hunch' },
+  { name: 'Ankle Circles & Calf Stretch', target: 'Ankles/Calves', duration: '45 sec/side', benefit: 'Prevents shin splints' },
+  { name: 'Neck Chin Tucks', target: 'Cervical Spine', duration: '12 reps', benefit: 'Relieves tech-neck tension' },
+  { name: 'Box Breathing (4-4-4-4)', target: 'Nervous System', duration: '2 min', benefit: 'Lowers cortisol & improves sleep' }
+];
+
+const EXERCISES_LIB = [
+  { name: 'Bodyweight Squats', cat: 'Lower Body', diff: 'Beginner', sets: '3 x 15-20', kcal10: 65, cue: 'Chest up, push knees out, drive through heels.' },
+  { name: 'Reverse Lunges', cat: 'Lower Body', diff: 'Beginner', sets: '3 x 12/leg', kcal10: 70, cue: 'Step back softly, keep front knee stacked over ankle.' },
+  { name: 'Glute Bridges', cat: 'Lower Body', diff: 'Beginner', sets: '3 x 15-20', kcal10: 50, cue: 'Squeeze glutes at top, avoid arching lower back.' },
+  { name: 'Wall Sit', cat: 'Lower Body', diff: 'Intermediate', sets: '3 x 45-60s', kcal10: 55, cue: 'Thighs parallel to floor, press lower back into wall.' },
+  { name: 'Sumo Squats', cat: 'Lower Body', diff: 'Beginner', sets: '3 x 15', kcal10: 65, cue: 'Wide stance, toes pointed 45° outward.' },
+  { name: 'Standing Calf Raises', cat: 'Lower Body', diff: 'Beginner', sets: '3 x 20', kcal10: 40, cue: 'Pause 1 second at peak contraction.' },
+  { name: 'Push-Ups (Standard/Knee)', cat: 'Upper Body', diff: 'Intermediate', sets: '3 x 10-15', kcal10: 75, cue: 'Body in straight line, elbows at 45° angle.' },
+  { name: 'Incline Push-Ups', cat: 'Upper Body', diff: 'Beginner', sets: '3 x 12-15', kcal10: 60, cue: 'Hands on sturdy table or wall, core braced.' },
+  { name: 'Chair Tricep Dips', cat: 'Upper Body', diff: 'Beginner', sets: '3 x 12', kcal10: 58, cue: 'Keep hips close to chair edge, lower to 90°.' },
+  { name: 'Pike Push-Ups', cat: 'Upper Body', diff: 'Advanced', sets: '3 x 8-10', kcal10: 78, cue: 'Hips high in inverted-V, targets shoulders.' },
+  { name: 'Superman Hold', cat: 'Upper Body', diff: 'Beginner', sets: '3 x 30-45s', kcal10: 45, cue: 'Lift chest and thighs gently, squeeze upper back.' },
+  { name: 'Forearm Plank', cat: 'Core', diff: 'Beginner', sets: '3 x 45-60s', kcal10: 50, cue: 'Glutes squeezed, ribs tucked, no hip sag.' },
+  { name: 'Side Plank', cat: 'Core', diff: 'Intermediate', sets: '3 x 30s/side', kcal10: 48, cue: 'Elbow directly under shoulder, lift bottom hip.' },
+  { name: 'Dead Bug', cat: 'Core', diff: 'Beginner', sets: '3 x 12/side', kcal10: 45, cue: 'Press lower back flat into mat throughout.' },
+  { name: 'Bicycle Crunches', cat: 'Core', diff: 'Intermediate', sets: '3 x 20', kcal10: 68, cue: 'Rotate ribcage, not just elbows, slow & controlled.' },
+  { name: 'Mountain Climbers', cat: 'Cardio', diff: 'Intermediate', sets: '3 x 30-40s', kcal10: 95, cue: 'Drive knees fast toward chest, keep shoulders over wrists.' },
+  { name: 'Step-Back Burpees', cat: 'Cardio', diff: 'Beginner', sets: '3 x 10-12', kcal10: 90, cue: 'Low-impact step back to plank, stand tall & reach.' },
+  { name: 'Jumping Jacks', cat: 'Cardio', diff: 'Beginner', sets: '3 x 45s', kcal10: 85, cue: 'Land softly on balls of feet, full arm overhead.' },
+  { name: 'High Knees March/Run', cat: 'Cardio', diff: 'Intermediate', sets: '3 x 40s', kcal10: 95, cue: 'Pump arms briskly, lift knees to hip height.' },
+  { name: 'Shadow Boxing', cat: 'Cardio', diff: 'Beginner', sets: '3 x 60s', kcal10: 80, cue: 'Light feet, snap jabs & crosses, engage core.' }
+];
+
+const MET_ACTIVITIES = [
+  { name: 'Brisk Walking (5.5 km/h)', met: 4.3 },
+  { name: 'Power Walking (6.5 km/h)', met: 5.0 },
+  { name: 'Light Jogging (8 km/h)', met: 8.3 },
+  { name: 'Home Bodyweight Circuit', met: 6.0 },
+  { name: 'HIIT / Cardio Intervals', met: 8.5 },
+  { name: 'Yoga / Mobility Flow', met: 2.8 },
+  { name: 'Cycling (Moderate)', met: 6.8 }
+];
+
+// 30-Item Weekly Indian Grocery Calculator
+const DEFAULT_GROCERIES = [
+  { item: 'Yellow Moong Dal', cat: 'Dals & Legumes', qty: 0.4, unit: 'kg', price: 130 },
+  { item: 'Tuvar / Arhar Dal', cat: 'Dals & Legumes', qty: 0.3, unit: 'kg', price: 165 },
+  { item: 'Chana Dal / Besan', cat: 'Dals & Legumes', qty: 0.35, unit: 'kg', price: 105 },
+  { item: 'Green Moong (Sprouts)', cat: 'Dals & Legumes', qty: 0.25, unit: 'kg', price: 135 },
+  { item: 'Kala Chana / Rajma', cat: 'Dals & Legumes', qty: 0.25, unit: 'kg', price: 120 },
+  { item: 'Roasted Chana (Dalia)', cat: 'Dals & Legumes', qty: 0.2, unit: 'kg', price: 140 },
+  { item: 'Soya Chunks / Granules', cat: 'Protein Staples', qty: 0.3, unit: 'kg', price: 160 },
+  { item: 'Low-Fat Paneer / Tofu', cat: 'Protein Staples', qty: 0.4, unit: 'kg', price: 320 },
+  { item: 'Toned Milk', cat: 'Dairy', qty: 2.5, unit: 'L', price: 56 },
+  { item: 'Low-Fat Curd (Dahi)', cat: 'Dairy', qty: 0.7, unit: 'kg', price: 80 },
+  { item: 'Masala Chaas', cat: 'Dairy', qty: 1.5, unit: 'L', price: 32 },
+  { item: 'Jowar / Bajra Atta', cat: 'Grains & Millets', qty: 0.75, unit: 'kg', price: 58 },
+  { item: 'Whole Wheat Atta', cat: 'Grains & Millets', qty: 0.75, unit: 'kg', price: 44 },
+  { item: 'Rolled Oats', cat: 'Grains & Millets', qty: 0.3, unit: 'kg', price: 160 },
+  { item: 'Poha / Brown Rice', cat: 'Grains & Millets', qty: 0.25, unit: 'kg', price: 85 },
+  { item: 'Palak & Methi Greens', cat: 'Fresh Produce', qty: 0.6, unit: 'kg', price: 60 },
+  { item: 'Dudhi (Bottle Gourd)', cat: 'Fresh Produce', qty: 0.75, unit: 'kg', price: 40 },
+  { item: 'Ringan / Bhindi / Cabbage', cat: 'Fresh Produce', qty: 0.8, unit: 'kg', price: 55 },
+  { item: 'Tomatoes & Onions', cat: 'Fresh Produce', qty: 1.2, unit: 'kg', price: 45 },
+  { item: 'Cucumber & Carrots', cat: 'Fresh Produce', qty: 0.8, unit: 'kg', price: 50 },
+  { item: 'Lemons, Ginger & Chilies', cat: 'Fresh Produce', qty: 0.25, unit: 'kg', price: 120 },
+  { item: 'Guava / Papaya / Apple', cat: 'Fresh Produce', qty: 1.0, unit: 'kg', price: 85 },
+  { item: 'Almonds (Badam)', cat: 'Nuts & Seeds', qty: 0.06, unit: 'kg', price: 780 },
+  { item: 'Raw Peanuts', cat: 'Nuts & Seeds', qty: 0.15, unit: 'kg', price: 150 },
+  { item: 'Makhana (Fox Nuts)', cat: 'Nuts & Seeds', qty: 0.06, unit: 'kg', price: 950 },
+  { item: 'Chia & Flax Seeds', cat: 'Nuts & Seeds', qty: 0.08, unit: 'kg', price: 420 },
+  { item: 'Groundnut Oil (Cold-Pressed)', cat: 'Oils & Pantry', qty: 0.15, unit: 'L', price: 210 },
+  { item: 'Desi Cow Ghee', cat: 'Oils & Pantry', qty: 0.05, unit: 'L', price: 700 },
+  { item: 'Green Tea & Spices', cat: 'Oils & Pantry', qty: 1, unit: 'pack', price: 45 },
+  { item: 'Rock Salt / Jeera / Ajwain', cat: 'Oils & Pantry', qty: 1, unit: 'pack', price: 25 }
+];
+
+// 19-Source Vegetarian Protein Cost Efficiency Ranker
+const DEFAULT_PROTEIN_SOURCES = [
+  { name: 'Soya Chunks (Dry)', packG: 1000, price: 155, proPct: 52 },
+  { name: 'Besan (Chickpea Flour)', packG: 1000, price: 105, proPct: 22 },
+  { name: 'Roasted Chana (Dalia)', packG: 1000, price: 140, proPct: 20.5 },
+  { name: 'Raw Peanuts', packG: 1000, price: 150, proPct: 25.8 },
+  { name: 'Yellow Moong Dal', packG: 1000, price: 130, proPct: 24 },
+  { name: 'Kala Chana', packG: 1000, price: 115, proPct: 20 },
+  { name: 'Masoor Dal', packG: 1000, price: 125, proPct: 24.6 },
+  { name: 'Tuvar Dal', packG: 1000, price: 165, proPct: 22.3 },
+  { name: 'Rajma (Kidney Beans)', packG: 1000, price: 150, proPct: 23.6 },
+  { name: 'Kabuli Chana', packG: 1000, price: 155, proPct: 19 },
+  { name: 'Rolled Oats', packG: 1000, price: 160, proPct: 16.9 },
+  { name: 'Low-Fat Paneer', packG: 200, price: 85, proPct: 20 },
+  { name: 'Firm Tofu', packG: 200, price: 65, proPct: 12 },
+  { name: 'Toned Milk (1L)', packG: 1000, price: 56, proPct: 3.1 },
+  { name: 'Low-Fat Curd', packG: 400, price: 36, proPct: 4.0 },
+  { name: 'Whey Protein Concentrate', packG: 1000, price: 2100, proPct: 76 },
+  { name: 'Plant Protein (Pea+Rice)', packG: 1000, price: 1850, proPct: 72 },
+  { name: 'Almonds', packG: 500, price: 390, proPct: 21.2 },
+  { name: 'Chia Seeds', packG: 250, price: 130, proPct: 16.5 }
+];
+
+// ----------------------------------------------------------------------------
+// 2. DEFAULT STATE GENERATOR (MATCHING v9.xlsx WITH DAYS 1-14 LOGGED)
+// ----------------------------------------------------------------------------
+
+function createDefaultState() {
+  const days = [];
+  // Realistic Days 1-14 sample data matching v9.xlsx
+  const sampleWeights = [82.0, 81.9, 81.7, 81.6, 81.5, 81.3, 81.2, 81.1, 81.0, 80.9, 80.8, 80.7, 80.6, 80.5];
+  const sampleWaists  = [94.0, 93.9, 93.8, 93.7, 93.5, 93.4, 93.3, 93.1, 93.0, 92.9, 92.8, 92.7, 92.5, 92.4];
+  const sampleCals    = [1520, 1490, 1540, 1480, 1510, 1550, 1470, 1505, 1495, 1530, 1465, 1515, 1485, 1500];
+  const samplePros    = [76, 79, 75, 81, 78, 74, 80, 77, 82, 76, 79, 81, 78, 80];
+  const sampleFibs    = [32, 34, 31, 35, 33, 31, 36, 33, 35, 32, 34, 36, 33, 35];
+  const sampleSugs    = [15, 14, 17, 13, 16, 18, 12, 14, 15, 16, 13, 14, 15, 12];
+  const sampleSalts   = [4.4, 4.2, 4.6, 4.1, 4.5, 4.7, 4.2, 4.3, 4.4, 4.5, 4.1, 4.3, 4.4, 4.2];
+  const sampleWaters  = [3.1, 3.3, 3.0, 3.4, 3.2, 3.0, 3.5, 3.2, 3.4, 3.1, 3.3, 3.5, 3.2, 3.4];
+  const sampleSleeps  = [7.5, 7.6, 7.2, 7.8, 7.4, 7.3, 8.0, 7.6, 7.7, 7.5, 7.8, 7.9, 7.5, 7.8];
+  const sampleSteps   = [8900, 9400, 8650, 9800, 9100, 10200, 8750, 9300, 9600, 8850, 10100, 9500, 10400, 9750];
+  const sampleModes   = ['Brisk Walk', 'Morning Jog', 'Brisk Walk', 'Interval Run', 'Brisk Walk', 'Morning Jog', 'None', 'Brisk Walk', 'Morning Jog', 'Brisk Walk', 'Interval Run', 'Brisk Walk', 'Morning Jog', 'None'];
+  const sampleDist    = [4.5, 5.2, 4.2, 5.8, 4.6, 6.0, 0, 4.8, 5.4, 4.5, 5.9, 4.9, 6.2, 0];
+  const sampleDur     = [45, 38, 42, 40, 46, 44, 0, 46, 39, 44, 41, 47, 45, 0];
+
+  for (let i = 1; i <= 365; i++) {
+    const isSample = i <= 14;
+    const idx = i - 1;
+    const cal = isSample ? sampleCals[idx] : 0;
+    const pro = isSample ? samplePros[idx] : 0;
+    days.push({
+      day: i,
+      weight: isSample ? sampleWeights[idx] : null,
+      waist: isSample ? sampleWaists[idx] : null,
+      bKcal: isSample ? Math.round(cal * 0.25) : 0,
+      lKcal: isSample ? Math.round(cal * 0.35) : 0,
+      sKcal: isSample ? Math.round(cal * 0.12) : 0,
+      dKcal: isSample ? (cal - Math.round(cal * 0.25) - Math.round(cal * 0.35) - Math.round(cal * 0.12)) : 0,
+      protein: pro,
+      fiber: isSample ? sampleFibs[idx] : 0,
+      sugar: isSample ? sampleSugs[idx] : 0,
+      salt: isSample ? sampleSalts[idx] : 0,
+      water: isSample ? sampleWaters[idx] : 0,
+      sleep: isSample ? sampleSleeps[idx] : 0,
+      sleepQuality: isSample ? 8 : 0,
+      steps: isSample ? sampleSteps[idx] : 0,
+      walkMode: isSample ? sampleModes[idx] : 'None',
+      distance: isSample ? sampleDist[idx] : 0,
+      duration: isSample ? sampleDur[idx] : 0,
+      dietStatus: isSample ? 'Completed' : 'Planned',
+      workoutStatus: isSample ? (i % 7 === 0 ? 'Rest Taken' : 'Completed') : 'Planned',
+      notes: isSample ? (i === 1 ? 'Day 1 baseline — energized & hydrated!' : i === 14 ? '2-week milestone! Down 1.5 kg steadily.' : '') : ''
+    });
+  }
+
+  // 14 Monthly Body Measurement Checkpoints
+  const measurementLabels = ['Baseline', 'Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6', 'Month 7', 'Month 8', 'Month 9', 'Month 10', 'Month 11', 'Month 12', 'Year-End'];
+  const measurements = measurementLabels.map((label, idx) => ({
+    label,
+    weight: idx === 0 ? 82.0 : idx === 1 ? 80.5 : null,
+    neck: idx === 0 ? 38.5 : idx === 1 ? 38.2 : null,
+    chest: idx === 0 ? 101.0 : idx === 1 ? 100.0 : null,
+    waist: idx === 0 ? 94.0 : idx === 1 ? 92.4 : null,
+    hips: idx === 0 ? 100.5 : idx === 1 ? 99.2 : null,
+    arm: idx === 0 ? 33.5 : idx === 1 ? 33.4 : null,
+    thigh: idx === 0 ? 58.0 : idx === 1 ? 57.2 : null
+  }));
+
+  // 10 Strength Benchmark PRs across 8 checkpoints
+  const strengthPRs = [
+    { name: 'Bodyweight Squats (reps)', base: 20, m1: 28, q1: null, hy: null, q3: null, y1: null, y2: null, life: 28 },
+    { name: 'Push-Ups (reps)', base: 10, m1: 16, q1: null, hy: null, q3: null, y1: null, y2: null, life: 16 },
+    { name: 'Forearm Plank (sec)', base: 40, m1: 65, q1: null, hy: null, q3: null, y1: null, y2: null, life: 65 },
+    { name: 'Reverse Lunges (reps/leg)', base: 10, m1: 14, q1: null, hy: null, q3: null, y1: null, y2: null, life: 14 },
+    { name: 'Glute Bridges (reps)', base: 18, m1: 25, q1: null, hy: null, q3: null, y1: null, y2: null, life: 25 },
+    { name: 'Chair Tricep Dips (reps)', base: 8, m1: 13, q1: null, hy: null, q3: null, y1: null, y2: null, life: 13 },
+    { name: 'Wall Sit (sec)', base: 35, m1: 55, q1: null, hy: null, q3: null, y1: null, y2: null, life: 55 },
+    { name: 'Superman Hold (sec)', base: 25, m1: 40, q1: null, hy: null, q3: null, y1: null, y2: null, life: 40 },
+    { name: 'Mountain Climbers (reps)', base: 24, m1: 36, q1: null, hy: null, q3: null, y1: null, y2: null, life: 36 },
+    { name: 'Step-Back Burpees (reps)', base: 8, m1: 12, q1: null, hy: null, q3: null, y1: null, y2: null, life: 12 }
+  ];
+
+  // 12-Month Annual Diet Budget
+  const budgetMonths = Array.from({ length: 12 }, (_, i) => ({
+    monthIdx: i,
+    staples: i === 0 ? 1550 : 0,
+    fresh: i === 0 ? 1820 : 0
+  }));
+
+  return {
+    profile: {
+      gender: 'Male',
+      age: 27,
+      heightCm: 172,
+      startWeight: 82.0,
+      targetWeight: 75.0,
+      activityMultiplier: 1.55,
+      paceDeficit: 500,
+      proteinFactor: 1.4
+    },
+    controls: {
+      startDate: '2026-12-14',
+      goalMode: 'Fat Loss (Cut)',
+      cutHorizonDays: 100,
+      yearLabel: 'Year 1 (2026–2027)',
+      maintBandKg: 1.5,
+      monthlyBudgetCap: 3600
+    },
+    days,
+    measurements,
+    strengthPRs,
+    budgetMonths,
+    groceries: JSON.parse(JSON.stringify(DEFAULT_GROCERIES)),
+    proteinSources: JSON.parse(JSON.stringify(DEFAULT_PROTEIN_SOURCES)),
+    mealBuilder: [
+      { slot: 'Breakfast', foodIdx: 26, qty: 150 },
+      { slot: 'Lunch', foodIdx: 0, qty: 40 },
+      { slot: 'Lunch', foodIdx: 16, qty: 80 },
+      { slot: 'Snack', foodIdx: 9, qty: 30 },
+      { slot: 'Dinner', foodIdx: 24, qty: 180 }
+    ],
+    archive: [],
+    ui: {
+      activeModule: 'dashboard',
+      selectedDay: 14,
+      weightRange: 'logged',
+      calcSubTab: 'hub',
+      nutSubTab: 'builder',
+      workSubTab: 'split',
+      anSubTab: 'rollup',
+      budSubTab: 'annual',
+      rollupView: 'monthly',
+      simHorizon: 100,
+      metActivityIdx: 0,
+      metDuration: 45
+    }
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.profile && parsed.days && parsed.days.length === 365) {
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load saved state, using defaults:', e);
+  }
+  return createDefaultState();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('LocalStorage save failed:', e);
+  }
+  updateHeaderCyclePill();
+}
+
+// ----------------------------------------------------------------------------
+// 3. CORE CALCULATION ENGINE (ZERO NaN / INFINITY GUARANTEED)
+// ----------------------------------------------------------------------------
+
+function safeNum(v, fallback = 0) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function addDays(dateStr, offset) {
+  const d = new Date(dateStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return new Date();
+  d.setDate(d.getDate() + offset);
+  return d;
+}
+
+function formatDateShort(dateObj) {
+  return dateObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatMonthLabel(startDateStr, monthOffset) {
+  const d = new Date(startDateStr + 'T00:00:00');
+  if (isNaN(d.getTime())) return `Month ${monthOffset + 1}`;
+  d.setMonth(d.getMonth() + monthOffset);
+  return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+}
+
+function getWeekdayName(dateObj) {
+  return dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+}
+
+function getQuarterInfo(dayNum) {
+  if (dayNum <= 91) return { q: 'Q1', name: 'Q1 Foundation', color: 'bg-mintsoft text-forest' };
+  if (dayNum <= 182) return { q: 'Q2', name: 'Q2 Stamina', color: 'bg-royalsoft text-royal' };
+  if (dayNum <= 273) return { q: 'Q3', name: 'Q3 Sculpt', color: 'bg-violetsoft text-violetbrand' };
+  return { q: 'Q4', name: 'Q4 Peak & Maintenance', color: 'bg-ambersoft text-amberwarm' };
+}
+
+function getDayTotalKcal(d) {
+  return safeNum(d.bKcal) + safeNum(d.lKcal) + safeNum(d.sKcal) + safeNum(d.dKcal);
+}
+
+function getDayHabitScore(d, targets) {
+  let score = 0;
+  const kcal = getDayTotalKcal(d);
+  if (d.dietStatus === 'Completed' || (kcal > 0 && kcal <= targets.targetKcal + 150)) score++;
+  if (safeNum(d.protein) >= Math.max(60, targets.proteinG * 0.7)) score++;
+  if (safeNum(d.fiber) >= 28) score++;
+  if (safeNum(d.water) >= 2.8) score++;
+  if (safeNum(d.steps) >= 8000 || d.workoutStatus === 'Completed') score++;
+  return score;
+}
+
+function computeMetrics() {
+  const p = state.profile;
+  const c = state.controls;
+  const loggedDays = state.days.filter(d => d.weight !== null || getDayTotalKcal(d) > 0 || d.steps > 0);
+  const weightDays = state.days.filter(d => d.weight !== null && d.weight > 0);
+  const currentWeight = weightDays.length > 0 ? weightDays[weightDays.length - 1].weight : p.startWeight;
+  const totalLost = p.startWeight - currentWeight;
+  const totalToLose = Math.max(0.1, p.startWeight - p.targetWeight);
+  const goalPct = Math.min(100, Math.max(0, (totalLost / totalToLose) * 100));
+
+  // Mifflin-St Jeor BMR
+  const bmr = p.gender === 'Male'
+    ? (10 * currentWeight + 6.25 * p.heightCm - 5 * p.age + 5)
+    : (10 * currentWeight + 6.25 * p.heightCm - 5 * p.age - 161);
+  const tdee = bmr * p.activityMultiplier;
+
+  // Dynamic Target Calories based on Active Goal Mode
+  let modeAdjustment = -p.paceDeficit;
+  if (c.goalMode === 'Body Recomposition') modeAdjustment = -250;
+  else if (c.goalMode === 'Weight Maintenance') modeAdjustment = 0;
+  else if (c.goalMode === 'Lean Muscle Gain') modeAdjustment = +250;
+
+  const targetKcal = Math.max(1200, Math.round(tdee + modeAdjustment));
+  const proteinG = Math.round(p.targetWeight * p.proteinFactor);
+  const fatG = Math.round((targetKcal * 0.25) / 9);
+  const carbG = Math.max(50, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
+
+  // BMI (WHO Asia-Pacific)
+  const hM = p.heightCm / 100;
+  const bmi = hM > 0 ? currentWeight / (hM * hM) : 0;
+  let bmiCat = 'Normal';
+  if (bmi < 18.5) bmiCat = 'Underweight';
+  else if (bmi < 23) bmiCat = 'Normal (Asia-Pac)';
+  else if (bmi < 25) bmiCat = 'Overweight (At Risk)';
+  else if (bmi < 30) bmiCat = 'Obese I';
+  else bmiCat = 'Obese II';
+
+  // Averages across logged days
+  const calDays = state.days.filter(d => getDayTotalKcal(d) > 0);
+  const avgKcal = calDays.length ? Math.round(calDays.reduce((s, d) => s + getDayTotalKcal(d), 0) / calDays.length) : 0;
+  const avgPro = calDays.length ? Math.round(calDays.reduce((s, d) => s + safeNum(d.protein), 0) / calDays.length) : 0;
+  const avgFib = calDays.length ? +(calDays.reduce((s, d) => s + safeNum(d.fiber), 0) / calDays.length).toFixed(1) : 0;
+  const avgSug = calDays.length ? +(calDays.reduce((s, d) => s + safeNum(d.sugar), 0) / calDays.length).toFixed(1) : 0;
+  const avgSalt = calDays.length ? +(calDays.reduce((s, d) => s + safeNum(d.salt), 0) / calDays.length).toFixed(1) : 0;
+
+  const stepDays = state.days.filter(d => safeNum(d.steps) > 0);
+  const totalSteps = state.days.reduce((s, d) => s + safeNum(d.steps), 0);
+  const avgSteps = stepDays.length ? Math.round(totalSteps / stepDays.length) : 0;
+  const totalKm = +(state.days.reduce((s, d) => s + safeNum(d.distance), 0)).toFixed(1);
+  const workoutsCompleted = state.days.filter(d => d.workoutStatus === 'Completed').length;
+  const restTaken = state.days.filter(d => d.workoutStatus === 'Rest Taken').length;
+
+  // Monthly grocery spend estimate
+  const weeklyGrocery = state.groceries.reduce((s, g) => s + safeNum(g.qty) * safeNum(g.price), 0);
+  const estMonthlyGrocery = Math.round(weeklyGrocery * 4.3);
+
+  // Badges evaluation
+  const badges = evaluateBadges({
+    loggedCount: loggedDays.length,
+    workoutsCompleted,
+    restTaken,
+    totalSteps,
+    totalKm,
+    totalLost,
+    currentWeight,
+    targetWeight: p.targetWeight,
+    has10kDay: state.days.some(d => safeNum(d.steps) >= 10000),
+    maxPushups: Math.max(...(state.strengthPRs[1] ? [state.strengthPRs[1].base, state.strengthPRs[1].m1, state.strengthPRs[1].q1, state.strengthPRs[1].hy, state.strengthPRs[1].q3, state.strengthPRs[1].y1, state.strengthPRs[1].y2, state.strengthPRs[1].life].map(x => safeNum(x)) : [0])),
+    maxPlank: Math.max(...(state.strengthPRs[2] ? [state.strengthPRs[2].base, state.strengthPRs[2].m1, state.strengthPRs[2].q1, state.strengthPRs[2].hy, state.strengthPRs[2].q3, state.strengthPRs[2].y1, state.strengthPRs[2].y2, state.strengthPRs[2].life].map(x => safeNum(x)) : [0]))
+  });
+  const badgesUnlocked = badges.filter(b => b.unlocked).length;
+
+  return {
+    loggedCount: loggedDays.length,
+    currentWeight,
+    totalLost,
+    goalPct,
+    bmr: Math.round(bmr),
+    tdee: Math.round(tdee),
+    targetKcal,
+    proteinG,
+    fatG,
+    carbG,
+    bmi: +bmi.toFixed(1),
+    bmiCat,
+    avgKcal,
+    avgPro,
+    avgFib,
+    avgSug,
+    avgSalt,
+    avgSteps,
+    totalSteps,
+    totalKm,
+    workoutsCompleted,
+    estMonthlyGrocery,
+    weeklyGrocery: Math.round(weeklyGrocery),
+    badges,
+    badgesUnlocked
+  };
+}
+
+function getTargetWeightForDay(dayNum) {
+  const p = state.profile;
+  const horizon = Math.max(1, safeNum(state.controls.cutHorizonDays, 100));
+  if (dayNum >= horizon) return p.targetWeight;
+  const frac = (dayNum - 1) / horizon;
+  return +(p.startWeight - (p.startWeight - p.targetWeight) * frac).toFixed(2);
+}
+
+function evaluateBadges(s) {
+  return [
+    { id: 1, icon: '🌱', title: 'First Step', desc: 'Log your first day', unlocked: s.loggedCount >= 1, prog: Math.min(100, s.loggedCount * 100) },
+    { id: 2, icon: '🔥', title: '7-Day Builder', desc: 'Log 7 days', unlocked: s.loggedCount >= 7, prog: Math.min(100, (s.loggedCount / 7) * 100) },
+    { id: 3, icon: '⚡', title: '30-Day Pro', desc: 'Log 30 days', unlocked: s.loggedCount >= 30, prog: Math.min(100, (s.loggedCount / 30) * 100) },
+    { id: 4, icon: '🏅', title: '60-Day Finisher', desc: 'Log 60 days', unlocked: s.loggedCount >= 60, prog: Math.min(100, (s.loggedCount / 60) * 100) },
+    { id: 5, icon: '🛡️', title: '100-Day Warrior', desc: 'Log 100 days', unlocked: s.loggedCount >= 100, prog: Math.min(100, (s.loggedCount / 100) * 100) },
+    { id: 6, icon: '💎', title: 'Half-Year Iron', desc: 'Log 180 days', unlocked: s.loggedCount >= 180, prog: Math.min(100, (s.loggedCount / 180) * 100) },
+    { id: 7, icon: '👑', title: '365-Day Legend', desc: 'Complete a full year', unlocked: s.loggedCount >= 365, prog: Math.min(100, (s.loggedCount / 365) * 100) },
+    { id: 8, icon: '👟', title: '10K Step Club', desc: 'Hit 10,000+ steps in a day', unlocked: s.has10kDay, prog: s.has10kDay ? 100 : 0 },
+    { id: 9, icon: '🚶', title: '500K Steps', desc: 'Accumulate 500,000 steps', unlocked: s.totalSteps >= 500000, prog: Math.min(100, (s.totalSteps / 500000) * 100) },
+    { id: 10, icon: '🏃', title: '1M Step Milestone', desc: 'Accumulate 1,000,000 steps', unlocked: s.totalSteps >= 1000000, prog: Math.min(100, (s.totalSteps / 1000000) * 100) },
+    { id: 11, icon: '🌍', title: '3M Annual Steps', desc: 'Accumulate 3,000,000 steps', unlocked: s.totalSteps >= 3000000, prog: Math.min(100, (s.totalSteps / 3000000) * 100) },
+    { id: 12, icon: '🗺️', title: '100 km Distance', desc: 'Log 100 km walk/run', unlocked: s.totalKm >= 100, prog: Math.min(100, (s.totalKm / 100) * 100) },
+    { id: 13, icon: '🚀', title: '500 km Distance', desc: 'Log 500 km walk/run', unlocked: s.totalKm >= 500, prog: Math.min(100, (s.totalKm / 500) * 100) },
+    { id: 14, icon: '💪', title: 'Push-Up Master', desc: 'Hit 25+ push-ups PR', unlocked: s.maxPushups >= 25, prog: Math.min(100, (s.maxPushups / 25) * 100) },
+    { id: 15, icon: '🧱', title: 'Plank Master', desc: 'Hold 90+ sec plank PR', unlocked: s.maxPlank >= 90, prog: Math.min(100, (s.maxPlank / 90) * 100) },
+    { id: 16, icon: '🧘', title: 'Active Recovery', desc: 'Log 2+ smart rest days', unlocked: s.restTaken >= 2, prog: Math.min(100, (s.restTaken / 2) * 100) },
+    { id: 17, icon: '📉', title: 'First 2 kg Drop', desc: 'Lose 2.0 kg from start', unlocked: s.totalLost >= 2.0, prog: Math.min(100, Math.max(0, (s.totalLost / 2.0) * 100)) },
+    { id: 18, icon: '🏆', title: 'Goal Conqueror', desc: 'Reach your Target Weight', unlocked: s.currentWeight <= s.targetWeight, prog: Math.min(100, Math.max(0, (s.totalLost / Math.max(0.1, state.profile.startWeight - s.targetWeight)) * 100)) }
+  ];
+}
+
+// US Navy Body Fat % Formula
+function calcUSNavyBF(gender, heightCm, waistCm, neckCm, hipsCm) {
+  if (!heightCm || !waistCm || !neckCm) return null;
+  if (gender === 'Male') {
+    if (waistCm <= neckCm) return null;
+    const bf = 495 / (1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(heightCm)) - 450;
+    return Number.isFinite(bf) ? +Math.max(3, Math.min(55, bf)).toFixed(1) : null;
+  } else {
+    if (!hipsCm || (waistCm + hipsCm) <= neckCm) return null;
+    const bf = 495 / (1.29579 - 0.35004 * Math.log10(waistCm + hipsCm - neckCm) + 0.22100 * Math.log10(heightCm)) - 450;
+    return Number.isFinite(bf) ? +Math.max(8, Math.min(60, bf)).toFixed(1) : null;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 4. CHART MANAGER (CLEAN DESTROY & RECREATE)
+// ----------------------------------------------------------------------------
+
+function renderChart(canvasId, config) {
+  if (chartInstances[canvasId]) {
+    chartInstances[canvasId].destroy();
+    delete chartInstances[canvasId];
+  }
+  const el = document.getElementById(canvasId);
+  if (!el) return;
+  chartInstances[canvasId] = new Chart(el.getContext('2d'), config);
+}
+
+// ----------------------------------------------------------------------------
+// 5. NATIVE .XLSX IMPORT & EXPORT (SHEETJS)
+// ----------------------------------------------------------------------------
+
+function handleXlsxImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, { type: 'array' });
+      let importedCount = 0;
+
+      // 1. Parse Progress Log
+      const progSheet = wb.Sheets['Progress Log'];
+      if (progSheet) {
+        const rows = XLSX.utils.sheet_to_json(progSheet, { header: 1 });
+        rows.forEach(r => {
+          const dayNum = parseInt(r[0]);
+          if (dayNum >= 1 && dayNum <= 365) {
+            const w = parseFloat(r[3]) || parseFloat(r[2]);
+            const waist = parseFloat(r[4]);
+            if (w > 25 && w < 250) {
+              state.days[dayNum - 1].weight = +w.toFixed(1);
+              importedCount++;
+            }
+            if (waist > 40 && waist < 200) {
+              state.days[dayNum - 1].waist = +waist.toFixed(1);
+            }
+          }
+        });
+      }
+
+      // 2. Parse Daily Calorie Tracker
+      const calSheet = wb.Sheets['Daily Calorie Tracker'];
+      if (calSheet) {
+        const rows = XLSX.utils.sheet_to_json(calSheet, { header: 1 });
+        rows.forEach(r => {
+          const dayNum = parseInt(r[0]);
+          if (dayNum >= 1 && dayNum <= 365) {
+            const bk = safeNum(r[3]), lk = safeNum(r[4]), sk = safeNum(r[5]), dk = safeNum(r[6]), pro = safeNum(r[8]);
+            if (bk + lk + sk + dk > 0) {
+              state.days[dayNum - 1].bKcal = bk;
+              state.days[dayNum - 1].lKcal = lk;
+              state.days[dayNum - 1].sKcal = sk;
+              state.days[dayNum - 1].dKcal = dk;
+              if (pro > 0) state.days[dayNum - 1].protein = pro;
+              importedCount++;
+            }
+          }
+        });
+      }
+
+      // 3. Parse Water, Sleep & Steps
+      const wssSheet = wb.Sheets['Water, Sleep & Steps'];
+      if (wssSheet) {
+        const rows = XLSX.utils.sheet_to_json(wssSheet, { header: 1 });
+        rows.forEach(r => {
+          const dayNum = parseInt(r[0]);
+          if (dayNum >= 1 && dayNum <= 365) {
+            const wat = safeNum(r[3]), slp = safeNum(r[4]), stp = safeNum(r[6]);
+            if (wat > 0) state.days[dayNum - 1].water = wat;
+            if (slp > 0) state.days[dayNum - 1].sleep = slp;
+            if (stp > 0) state.days[dayNum - 1].steps = stp;
+          }
+        });
+      }
+
+      // 4. Parse Annual Diet Budget Tracker
+      const budSheet = wb.Sheets['Annual Diet Budget Tracker'];
+      if (budSheet) {
+        const rows = XLSX.utils.sheet_to_json(budSheet, { header: 1 });
+        let mIdx = 0;
+        rows.forEach(r => {
+          if (mIdx < 12 && typeof r[1] === 'number' && typeof r[2] === 'number') {
+            state.budgetMonths[mIdx].staples = r[1];
+            state.budgetMonths[mIdx].fresh = r[2];
+            mIdx++;
+          }
+        });
+      }
+
+      saveState();
+      renderApp();
+      showToast(`Imported ${wb.SheetNames.length} sheets from "${file.name}" (${importedCount} data entries synced).`, 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Could not parse .xlsx file. Please ensure it is a valid Excel workbook.', 'error');
+    }
+    event.target.value = '';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function exportToXlsx() {
+  try {
+    const wb = XLSX.utils.book_new();
+    const m = computeMetrics();
+    const p = state.profile;
+    const c = state.controls;
+
+    // 1. Body & Macro Calculators
+    const calcAOA = [
+      ['AERO-BIO LIFETIME OS — BODY & MACRO CALCULATORS'],
+      [],
+      ['Profile Parameter', 'Value', '', 'Perpetual Lifetime Controls', 'Value'],
+      ['Gender', p.gender, '', 'Cycle Start Date', c.startDate],
+      ['Age (yrs)', p.age, '', 'Active Goal Mode', c.goalMode],
+      ['Height (cm)', p.heightCm, '', 'Target Cut Horizon (Days)', c.cutHorizonDays],
+      ['Start Weight (kg)', p.startWeight, '', 'Year Label', c.yearLabel],
+      ['Current Weight (kg)', m.currentWeight, '', 'Maintenance Band (± kg)', c.maintBandKg],
+      ['Target Weight (kg)', p.targetWeight, '', 'Monthly Budget Cap (₹)', c.monthlyBudgetCap],
+      ['Activity Multiplier', p.activityMultiplier, '', 'BMR (kcal)', m.bmr],
+      ['Pace Deficit (kcal)', p.paceDeficit, '', 'TDEE (kcal)', m.tdee],
+      ['Protein Factor (g/kg)', p.proteinFactor, '', 'Active Target Calories', m.targetKcal],
+      ['BMI', m.bmi, '', 'Target Protein (g)', m.proteinG]
+    ];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(calcAOA), 'Body & Macro Calculators');
+
+    // 2. Progress Log
+    const progAOA = [['Day', 'Date', 'Weekday', 'Morning Weight (kg)', 'Waist (cm)', 'Target Trend (kg)', 'Notes']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      progAOA.push([d.day, formatDateShort(dt), getWeekdayName(dt), d.weight ?? '', d.waist ?? '', getTargetWeightForDay(d.day), d.notes || '']);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(progAOA), 'Progress Log');
+
+    // 3. Daily Calorie Tracker
+    const calAOA = [['Day', 'Date', 'Quarter', 'Breakfast kcal', 'Lunch kcal', 'Snack kcal', 'Dinner kcal', 'Total kcal', 'Protein (g)', 'Diet Status']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      calAOA.push([d.day, formatDateShort(dt), getQuarterInfo(d.day).q, d.bKcal, d.lKcal, d.sKcal, d.dKcal, getDayTotalKcal(d), d.protein, d.dietStatus]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(calAOA), 'Daily Calorie Tracker');
+
+    // 4. Fiber, Sugar & Salt Tracker
+    const fssAOA = [['Day', 'Date', 'Fiber (g)', 'Added Sugar (g)', 'Table Salt (g)', 'Sodium (mg)']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      fssAOA.push([d.day, formatDateShort(dt), d.fiber, d.sugar, d.salt, Math.round(safeNum(d.salt) * 393)]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(fssAOA), 'Fiber, Sugar & Salt Tracker');
+
+    // 5. Steps, Walk & Run Tracker
+    const swrAOA = [['Day', 'Date', 'Daily Steps', 'Walk/Run Mode', 'Distance (km)', 'Duration (min)', 'Pace (min/km)']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      const pace = d.distance > 0 && d.duration > 0 ? +(d.duration / d.distance).toFixed(2) : '';
+      swrAOA.push([d.day, formatDateShort(dt), d.steps, d.walkMode, d.distance, d.duration, pace]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(swrAOA), 'Steps, Walk & Run Tracker');
+
+    // 6. Water, Sleep & Steps
+    const wssAOA = [['Day', 'Date', 'Weekday', 'Water (L)', 'Sleep (hrs)', 'Sleep Quality (1-10)', 'Steps']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      wssAOA.push([d.day, formatDateShort(dt), getWeekdayName(dt), d.water, d.sleep, d.sleepQuality, d.steps]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(wssAOA), 'Water, Sleep & Steps');
+
+    // 7. Lifetime Diet Calendar
+    const dietAOA = [['Day', 'Date', 'Weekday', 'Breakfast', 'Lunch', 'Snack', 'Dinner', 'Status']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      const menu = GUJARATI_WEEKLY_MENU[(d.day - 1) % 7];
+      dietAOA.push([d.day, formatDateShort(dt), getWeekdayName(dt), menu.breakfast, menu.lunch, menu.snack, menu.dinner, d.dietStatus]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dietAOA), 'Lifetime Diet Calendar');
+
+    // 8. Lifetime Home Workout
+    const workAOA = [['Day', 'Date', 'Quarter', 'Session Type', 'Routine', 'Duration (min)', 'Est. Burn (kcal)', 'Status']];
+    state.days.forEach(d => {
+      const dt = addDays(c.startDate, d.day - 1);
+      const w = WORKOUT_SPLIT[(d.day - 1) % 7];
+      workAOA.push([d.day, formatDateShort(dt), getQuarterInfo(d.day).name, w.type, w.routine, w.duration, w.burn, d.workoutStatus]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(workAOA), 'Lifetime Home Workout');
+
+    // 9. Annual Diet Budget Tracker
+    const budAOA = [['Month', 'Staples & Dals (₹)', 'Fresh Veg/Dairy/Fruit (₹)', 'Total Spend (₹)', 'Monthly Cap (₹)', 'Variance (₹)']];
+    state.budgetMonths.forEach(b => {
+      const tot = safeNum(b.staples) + safeNum(b.fresh);
+      budAOA.push([formatMonthLabel(c.startDate, b.monthIdx), b.staples, b.fresh, tot, c.monthlyBudgetCap, c.monthlyBudgetCap - tot]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(budAOA), 'Annual Diet Budget Tracker');
+
+    // 10. Body Measurements
+    const measAOA = [['Checkpoint', 'Weight (kg)', 'Neck (cm)', 'Chest (cm)', 'Waist (cm)', 'Hips (cm)', 'Arm (cm)', 'Thigh (cm)']];
+    state.measurements.forEach(ms => {
+      measAOA.push([ms.label, ms.weight ?? '', ms.neck ?? '', ms.chest ?? '', ms.waist ?? '', ms.hips ?? '', ms.arm ?? '', ms.thigh ?? '']);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(measAOA), 'Body Measurements');
+
+    // 11. Strength Tracker
+    const strAOA = [['Exercise', 'Baseline', 'Month 1', 'Q1', 'Half-Year', 'Q3', 'Year 1', 'Year 2 PR', 'Lifetime PR']];
+    state.strengthPRs.forEach(s => {
+      strAOA.push([s.name, s.base ?? '', s.m1 ?? '', s.q1 ?? '', s.hy ?? '', s.q3 ?? '', s.y1 ?? '', s.y2 ?? '', s.life ?? '']);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(strAOA), 'Strength Tracker');
+
+    // 12. Multi-Year Lifetime Archive
+    const archAOA = [['Year Label', 'Date Range', 'Goal Mode', 'Start Wt (kg)', 'End Wt (kg)', 'Workouts', 'Annual Steps', 'Avg kcal', 'Avg Protein (g)', 'Annual Spend (₹)']];
+    state.archive.forEach(a => {
+      archAOA.push([a.yearLabel, a.dateRange, a.goalMode, a.startWeight, a.endWeight, a.workouts, a.totalSteps, a.avgKcal, a.avgPro, a.annualSpend]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(archAOA), 'Multi-Year Lifetime Archive');
+
+    XLSX.writeFile(wb, 'Lifetime_Vegetarian_Weight_Loss_and_Nutrition_Planner_Export.xlsx');
+    showToast('Exported 12-sheet 365-day workbook (.xlsx) successfully!', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Export failed. Please try again.', 'error');
+  }
+}
+
+// JSON Backup & Restore
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `aero_bio_lifetime_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('JSON backup downloaded!', 'success');
+}
+
+function handleJsonImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.profile && parsed.days && parsed.days.length === 365) {
+        state = parsed;
+        saveState();
+        renderApp();
+        showToast('JSON backup restored cleanly!', 'success');
+      } else {
+        showToast('Invalid JSON backup structure.', 'error');
+      }
+    } catch {
+      showToast('Failed to parse JSON file.', 'error');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ----------------------------------------------------------------------------
+// 6. UI HELPERS (TOASTS, MODALS, NAVIGATION)
+// ----------------------------------------------------------------------------
+
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const colors = {
+    success: 'bg-emerald-50 border-emerald-300 text-forest',
+    error: 'bg-rose-50 border-rose-300 text-rose-800',
+    info: 'bg-white border-teal-200 text-slate-800'
+  };
+  const el = document.createElement('div');
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center justify-between gap-2 transition-all ${colors[type] || colors.info}`;
+  el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100">✕</button>`;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+function toggleToolsMenu() {
+  document.getElementById('tools-dropdown').classList.toggle('hidden');
+}
+
+function openModal(html) {
+  document.getElementById('modal-box').innerHTML = html;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.add('hidden');
+}
+
+function openResetModal() {
+  openModal(`
+    <h3 class="text-lg font-extrabold text-forest mb-2">Reset to Default v9.xlsx Sample Data?</h3>
+    <p class="text-sm text-slate-600 mb-5">This will restore the pre-populated Days 1–14 realistic vegetarian logs, profile, and lifetime controls. Consider exporting an <strong>.xlsx</strong> or JSON backup first.</p>
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Cancel</button>
+      <button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">Yes, Reset Sample Data</button>
+    </div>
+  `);
+}
+
+function confirmResetData() {
+  state = createDefaultState();
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Reset to default v9.xlsx sample data complete.', 'info');
+}
+
+function openRolloverModal() {
+  const m = computeMetrics();
+  const nextStart = addDays(state.controls.startDate, 365).toISOString().slice(0, 10);
+  const nextYearNum = state.archive.length + 2;
+  const nextYearLabel = `Year ${nextYearNum} (${nextStart.slice(0, 4)}–${parseInt(nextStart.slice(0, 4)) + 1})`;
+  openModal(`
+    <div class="flex items-center gap-2 text-forest font-extrabold text-lg mb-2">
+      <span>🔄</span> Close Current Year &amp; Start Next Year Cycle
+    </div>
+    <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+      This perpetual rollover wizard archives <strong>${state.controls.yearLabel}</strong> into your Multi-Year Lifetime Archive, rolls your Cycle Start Date forward by 365 days to <strong>${nextStart}</strong>, sets your new Start Weight to <strong>${m.currentWeight} kg</strong>, and resets all 365 daily log rows cleanly for the new year.
+    </p>
+    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs space-y-1 mb-4">
+      <div><strong>Archive Snapshot:</strong> ${state.controls.yearLabel} (${m.loggedCount} days logged)</div>
+      <div><strong>Weight Change:</strong> ${state.profile.startWeight} kg → ${m.currentWeight} kg (${m.totalLost >= 0 ? '-' : '+'}${Math.abs(m.totalLost).toFixed(1)} kg)</div>
+      <div><strong>Next Cycle Label:</strong> ${nextYearLabel}</div>
+    </div>
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">Cancel</button>
+      <button onclick="executeYearRollover('${nextStart}', '${nextYearLabel}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-forest to-tealbrand text-white text-xs font-bold hover:opacity-95">Archive &amp; Start ${nextYearLabel}</button>
+    </div>
+  `);
+}
+
+function executeYearRollover(nextStart, nextYearLabel) {
+  const m = computeMetrics();
+  const endDate = formatDateShort(addDays(state.controls.startDate, 364));
+  const annualSpend = state.budgetMonths.reduce((s, b) => s + safeNum(b.staples) + safeNum(b.fresh), 0);
+
+  state.archive.push({
+    yearLabel: state.controls.yearLabel,
+    dateRange: `${formatDateShort(addDays(state.controls.startDate, 0))} – ${endDate}`,
+    goalMode: state.controls.goalMode,
+    startWeight: state.profile.startWeight,
+    endWeight: m.currentWeight,
+    workouts: m.workoutsCompleted,
+    totalSteps: m.totalSteps,
+    avgKcal: m.avgKcal,
+    avgPro: m.avgPro,
+    annualSpend
+  });
+
+  state.profile.startWeight = m.currentWeight;
+  state.controls.startDate = nextStart;
+  state.controls.yearLabel = nextYearLabel;
+
+  // Reset 365 daily rows cleanly
+  state.days = Array.from({ length: 365 }, (_, i) => ({
+    day: i + 1, weight: null, waist: null, bKcal: 0, lKcal: 0, sKcal: 0, dKcal: 0,
+    protein: 0, fiber: 0, sugar: 0, salt: 0, water: 0, sleep: 0, sleepQuality: 0,
+    steps: 0, walkMode: 'None', distance: 0, duration: 0,
+    dietStatus: 'Planned', workoutStatus: 'Planned', notes: ''
+  }));
+  state.budgetMonths = Array.from({ length: 12 }, (_, i) => ({ monthIdx: i, staples: 0, fresh: 0 }));
+  state.ui.selectedDay = 1;
+
+  saveState();
+  closeModal();
+  renderApp();
+  showToast(`Archived previous year & started ${nextYearLabel}!`, 'success');
+}
+
+function updateHeaderCyclePill() {
+  const yEl = document.getElementById('pill-year-label');
+  const gEl = document.getElementById('pill-goal-mode');
+  if (yEl) yEl.textContent = state.controls.yearLabel;
+  if (gEl) gEl.textContent = state.controls.goalMode;
+}
+
+function setActiveModule(modId) {
+  state.ui.activeModule = modId;
+  saveState();
+  closeMobileDrawer();
+  renderNavigation();
+  renderApp();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeMobileDrawer() {
+  document.getElementById('mobile-drawer-overlay').classList.add('hidden');
+}
+
+function renderNavigation() {
+  const active = state.ui.activeModule;
+  const sideHtml = MODULES.map(m => `
+    <button onclick="setActiveModule('${m.id}')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left ${active === m.id ? 'active' : 'text-slate-600'}">
+      <span class="text-base">${m.icon}</span>
+      <span class="truncate">${m.label}</span>
+    </button>
+  `).join('');
+  document.getElementById('sidebar-nav').innerHTML = sideHtml;
+  document.getElementById('mobile-drawer-nav').innerHTML = sideHtml;
+
+  const bottomHtml = MODULES.map(m => `
+    <button onclick="setActiveModule('${m.id}')" class="flex flex-col items-center justify-center py-1 px-1.5 rounded-lg text-[10px] font-bold transition ${active === m.id ? 'text-tealbrand bg-emerald-50' : 'text-slate-500'}">
+      <span class="text-base leading-none mb-0.5">${m.icon}</span>
+      <span>${m.short}</span>
+    </button>
+  `).join('');
+  document.getElementById('mobile-bottom-nav').innerHTML = bottomHtml;
+}
+
+// ----------------------------------------------------------------------------
+// 7. MODULE RENDERERS (MODULES 1 THROUGH 7)
+// ----------------------------------------------------------------------------
+
+function renderApp() {
+  updateHeaderCyclePill();
+  const container = document.getElementById('app-content');
+  const mod = state.ui.activeModule;
+
+  if (mod === 'dashboard') renderModule1Dashboard(container);
+  else if (mod === 'daily') renderModule2Daily(container);
+  else if (mod === 'calculators') renderModule3Calculators(container);
+  else if (mod === 'nutrition') renderModule4Nutrition(container);
+  else if (mod === 'workouts') renderModule5Workouts(container);
+  else if (mod === 'analytics') renderModule6Analytics(container);
+  else if (mod === 'budget') renderModule7Budget(container);
+}
+
+// ============================================================================
+// MODULE 1 — EXECUTIVE LIFETIME DASHBOARD
+// ============================================================================
+function renderModule1Dashboard(container) {
+  const m = computeMetrics();
+  const p = state.profile;
+  const c = state.controls;
+  const startDt = formatDateShort(addDays(c.startDate, 0));
+  const endDt = formatDateShort(addDays(c.startDate, 364));
+
+  const kpis = [
+    { label: 'Start Weight', val: `${p.startWeight.toFixed(1)} kg`, sub: 'Cycle Baseline', accent: 'text-slate-800' },
+    { label: 'Current Weight', val: `${m.currentWeight.toFixed(1)} kg`, sub: `Target: ${p.targetWeight.toFixed(1)} kg`, accent: 'text-forest' },
+    { label: 'Total Weight Lost', val: `${m.totalLost >= 0 ? '-' : '+'}${Math.abs(m.totalLost).toFixed(1)} kg`, sub: `${m.goalPct.toFixed(0)}% of Goal`, accent: 'text-emerald-600' },
+    { label: 'Current BMI', val: `${m.bmi}`, sub: m.bmiCat, accent: 'text-tealbrand' },
+    { label: 'BMR / TDEE', val: `${m.bmr} / ${m.tdee}`, sub: 'kcal / day', accent: 'text-royal' },
+    { label: 'Active Target', val: `${m.targetKcal} kcal`, sub: `Protein: ${m.proteinG}g/day`, accent: 'text-forest' },
+    { label: 'Avg Logged Intake', val: `${m.avgKcal} kcal`, sub: `Avg Protein: ${m.avgPro}g`, accent: 'text-tealbrand' },
+    { label: 'Fiber / Sugar / Salt', val: `${m.avgFib}g / ${m.avgSug}g`, sub: `Salt: ${m.avgSalt}g/day`, accent: 'text-amberwarm' },
+    { label: 'Workouts Completed', val: `${m.workoutsCompleted}`, sub: 'Zero-Equipment Home', accent: 'text-violetbrand' },
+    { label: 'Avg Daily Steps', val: `${m.avgSteps.toLocaleString()}`, sub: `Total: ${m.totalKm} km`, accent: 'text-royal' },
+    { label: 'Badges Unlocked', val: `${m.badgesUnlocked} / 18`, sub: 'Lifetime Milestones', accent: 'text-amberwarm' },
+    { label: 'Est. Monthly Grocery', val: `₹${m.estMonthlyGrocery.toLocaleString()}`, sub: `Cap: ₹${c.monthlyBudgetCap.toLocaleString()}`, accent: 'text-emerald-700' }
+  ];
+
+  const checkpoints = [1, 30, 90, 180, 365].map(dayNum => {
+    const d = state.days[dayNum - 1];
+    const dt = formatDateShort(addDays(c.startDate, dayNum - 1));
+    const labels = { 1: 'Day 1 (Baseline)', 30: 'Day 30 (Month 1)', 90: 'Day 90 (Q1)', 180: 'Day 180 (Half-Year)', 365: 'Day 365 (Year-End)' };
+    return {
+      label: labels[dayNum], date: dt, target: getTargetWeightForDay(dayNum),
+      actual: d.weight !== null ? `${d.weight.toFixed(1)} kg` : '—',
+      waist: d.waist !== null ? `${d.waist.toFixed(1)} cm` : '—',
+      status: d.weight !== null ? (d.weight <= getTargetWeightForDay(dayNum) + 0.5 ? 'On Track' : 'Slight Lag') : 'Upcoming'
+    };
+  });
+
+  container.innerHTML = `
+    <!-- Hero Cycle Banner -->
+    <div class="pearl-card p-5 mb-5 bg-gradient-to-r from-white/95 via-emerald-50/70 to-teal-50/70 border-emerald-200/60">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-mintsoft text-forest text-[11px] font-bold mb-2">
+            <span>🌿</span> ${c.yearLabel} &bull; ${c.goalMode}
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-forest tracking-tight">Executive Lifetime Command Center</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">365-Day Perpetual Cycle: <strong>${startDt}</strong> to <strong>${endDt}</strong> &bull; Maintenance Band: <strong>±${c.maintBandKg} kg</strong></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Live Days Logged</div>
+            <div class="text-2xl font-extrabold text-tealbrand tabular-nums">${m.loggedCount} <span class="text-sm font-semibold text-slate-400">/ 365</span></div>
+          </div>
+          <button onclick="setActiveModule('daily')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-forest to-tealbrand text-white text-xs font-bold shadow-md hover:opacity-95 transition">
+            + Log Today
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Progress Gauges -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-emerald-900/10">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span class="text-forest">Weight-Loss Goal Completion (${p.startWeight} → ${p.targetWeight} kg)</span>
+            <span class="text-tealbrand tabular-nums">${m.goalPct.toFixed(1)}%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-emerald-500 to-tealbrand rounded-full transition-all" style="width:${m.goalPct}%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span class="text-royal">Annual 365-Day Logging Consistency</span>
+            <span class="text-royal tabular-nums">${((m.loggedCount / 365) * 100).toFixed(1)}%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all" style="width:${(m.loggedCount / 365) * 100}%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 Live KPI Glass Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-5">
+      ${kpis.map(k => `
+        <div class="pearl-card p-3.5 hover:shadow-md transition">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide truncate">${k.label}</div>
+          <div class="text-lg sm:text-xl font-extrabold mt-1 tabular-nums ${k.accent}">${k.val}</div>
+          <div class="text-[11px] text-slate-500 font-medium mt-0.5 truncate">${k.sub}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- 2 Interactive Charts -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
+      <div class="pearl-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-forest">365-Day Weight Trajectory &amp; Target Curve</h2>
+            <p class="text-[11px] text-slate-500">Actual Weight vs. Cut-to-Maintenance Curve &amp; 7-Day Moving Avg</p>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-bold">
+            ${['logged', '90', '365'].map(r => `
+              <button onclick="state.ui.weightRange='${r}'; renderModule1Dashboard(document.getElementById('app-content'))" class="px-2.5 py-1 rounded-md transition ${state.ui.weightRange === r ? 'bg-white text-forest shadow-xs' : 'text-slate-500'}">
+                ${r === 'logged' ? 'Logged' : r + ' Days'}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="h-64 relative"><canvas id="chart-weight-traj"></canvas></div>
+      </div>
+
+      <div class="pearl-card p-4 sm:p-5">
+        <div class="mb-3">
+          <h2 class="text-sm font-extrabold text-forest">12-Month Avg Calories &amp; Steps Combo</h2>
+          <p class="text-[11px] text-slate-500">Monthly nutrition adherence paired with daily step volume</p>
+        </div>
+        <div class="h-64 relative"><canvas id="chart-monthly-combo"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Annual Milestone Checkpoints Table -->
+    <div class="pearl-card p-4 sm:p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">Annual Milestone Checkpoints</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead>
+            <tr class="border-b border-teal-900/10 text-slate-500 uppercase text-[11px]">
+              <th class="py-2.5 px-3">Checkpoint</th>
+              <th class="py-2.5 px-3">Date</th>
+              <th class="py-2.5 px-3">Target Weight</th>
+              <th class="py-2.5 px-3">Actual Weight</th>
+              <th class="py-2.5 px-3">Waist</th>
+              <th class="py-2.5 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            ${checkpoints.map(cp => `
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-2.5 px-3 font-bold text-forest">${cp.label}</td>
+                <td class="py-2.5 px-3 text-slate-600">${cp.date}</td>
+                <td class="py-2.5 px-3 font-semibold text-tealbrand">${cp.target.toFixed(1)} kg</td>
+                <td class="py-2.5 px-3 font-bold text-slate-800">${cp.actual}</td>
+                <td class="py-2.5 px-3 text-slate-600">${cp.waist}</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cp.status === 'On Track' ? 'bg-mintsoft text-forest' : cp.status === 'Slight Lag' ? 'bg-ambersoft text-amberwarm' : 'bg-slate-100 text-slate-500'}">${cp.status}</span>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  // Render Chart 1: Weight Trajectory
+  const maxDay = state.ui.weightRange === 'logged' ? Math.max(14, ...state.days.filter(d => d.weight !== null).map(d => d.day)) : parseInt(state.ui.weightRange);
+  const sliceDays = state.days.slice(0, maxDay);
+  const labels = sliceDays.map(d => `D${d.day}`);
+  const actuals = sliceDays.map(d => d.weight);
+  const targets = sliceDays.map(d => getTargetWeightForDay(d.day));
+  const ma7 = sliceDays.map((d, idx) => {
+    const win = sliceDays.slice(Math.max(0, idx - 6), idx + 1).map(x => x.weight).filter(v => v !== null);
+    return win.length ? +(win.reduce((a, b) => a + b, 0) / win.length).toFixed(2) : null;
+  });
+
+  renderChart('chart-weight-traj', {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Actual Weight (kg)', data: actuals, borderColor: '#0F766E', backgroundColor: 'rgba(15,118,110,0.1)', borderWidth: 2.5, pointRadius: maxDay <= 30 ? 3 : 0, tension: 0.25, spanGaps: true },
+        { label: 'Target Curve (kg)', data: targets, borderColor: '#10B981', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: 0.1 },
+        { label: '7-Day Moving Avg', data: ma7, borderColor: '#1D4ED8', borderWidth: 1.8, pointRadius: 0, tension: 0.3, spanGaps: true }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: { y: { grid: { color: 'rgba(15,118,110,0.07)' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } }
+    }
+  });
+
+  // Render Chart 2: 12-Month Avg Calories & Steps Combo
+  const mLabels = [], mCals = [], mSteps = [];
+  for (let mo = 0; mo < 12; mo++) {
+    mLabels.push(formatMonthLabel(c.startDate, mo));
+    const chunk = state.days.slice(mo * 30, Math.min(365, (mo + 1) * 30));
+    const cArr = chunk.map(d => getDayTotalKcal(d)).filter(v => v > 0);
+    const sArr = chunk.map(d => safeNum(d.steps)).filter(v => v > 0);
+    mCals.push(cArr.length ? Math.round(cArr.reduce((a, b) => a + b, 0) / cArr.length) : 0);
+    mSteps.push(sArr.length ? Math.round(sArr.reduce((a, b) => a + b, 0) / sArr.length) : 0);
+  }
+
+  renderChart('chart-monthly-combo', {
+    type: 'bar',
+    data: {
+      labels: mLabels,
+      datasets: [
+        { label: 'Avg Calories (kcal)', data: mCals, backgroundColor: 'rgba(16, 185, 129, 0.75)', borderRadius: 6, yAxisID: 'y' },
+        { label: 'Avg Steps', data: mSteps, type: 'line', borderColor: '#1D4ED8', backgroundColor: '#1D4ED8', borderWidth: 2.5, tension: 0.3, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        y: { position: 'left', grid: { color: 'rgba(15,118,110,0.07)' }, title: { display: true, text: 'kcal', font: { size: 10 } } },
+        y1: { position: 'right', grid: { display: false }, title: { display: true, text: 'Steps', font: { size: 10 } } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ============================================================================
+// MODULE 2 — DAILY LOGGER & 365-DAY INSPECTOR
+// ============================================================================
+function renderModule2Daily(container) {
+  const m = computeMetrics();
+  const dayNum = Math.min(365, Math.max(1, state.ui.selectedDay || 1));
+  const d = state.days[dayNum - 1];
+  const dtObj = addDays(state.controls.startDate, dayNum - 1);
+  const qInfo = getQuarterInfo(dayNum);
+  const menu = GUJARATI_WEEKLY_MENU[(dayNum - 1) % 7];
+  const workout = WORKOUT_SPLIT[(dayNum - 1) % 7];
+
+  const totalKcal = getDayTotalKcal(d);
+  const kcalVar = totalKcal - m.targetKcal;
+  const sodiumMg = Math.round(safeNum(d.salt) * 393);
+  const pace = d.distance > 0 && d.duration > 0 ? (d.duration / d.distance).toFixed(1) : '—';
+  const activeBurn = d.duration > 0 ? Math.round(d.duration * (d.walkMode.includes('Run') || d.walkMode.includes('Jog') ? 8.5 : 4.8)) : 0;
+  const habitScore = getDayHabitScore(d, m);
+
+  const filterQ = state.ui.logFilterQ || 'logged';
+  const filteredRows = state.days.filter(row => {
+    if (filterQ === 'logged') return row.weight !== null || getDayTotalKcal(row) > 0 || row.steps > 0;
+    return getQuarterInfo(row.day).q === filterQ;
+  });
+
+  container.innerHTML = `
+    <!-- Day Selector Bar -->
+    <div class="pearl-card p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="selectDay(${Math.max(1, dayNum - 1)})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-forest font-bold text-xs">◀ Prev</button>
+        <select onchange="selectDay(parseInt(this.value))" class="input-pearl font-bold text-forest">
+          ${state.days.map(x => `<option value="${x.day}" ${x.day === dayNum ? 'selected' : ''}>Day ${x.day} — ${formatDateShort(addDays(state.controls.startDate, x.day - 1))}</option>`).join('')}
+        </select>
+        <button onclick="selectDay(${Math.min(365, dayNum + 1)})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-forest font-bold text-xs">Next ▶</button>
+        <button onclick="jumpToLatestLoggedDay()" class="px-3 py-1.5 rounded-xl bg-royalsoft text-royal hover:bg-blue-200 font-bold text-xs">Jump to Latest</button>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="text-slate-600">${getWeekdayName(dtObj)}, ${formatDateShort(dtObj)}</span>
+        <span class="px-2.5 py-1 rounded-full ${qInfo.color}">${qInfo.name}</span>
+        <span class="px-2.5 py-1 rounded-full ${habitScore >= 4 ? 'bg-mintsoft text-forest' : 'bg-ambersoft text-amberwarm'}">Habit Score: ${habitScore}/5</span>
+      </div>
+    </div>
+
+    <!-- Two-Column Command View -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-5">
+      <!-- Left: Scheduled Meal Plan & Home Workout -->
+      <div class="xl:col-span-5 space-y-5">
+        <div class="pearl-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-forest">🥗 Scheduled Gujarati Meal Plan (${menu.day})</h2>
+            <select onchange="updateDayField(${dayNum}, 'dietStatus', this.value)" class="input-pearl text-xs font-bold py-1">
+              ${['Completed', 'Planned', 'Skipped'].map(st => `<option value="${st}" ${d.dietStatus === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><span class="font-bold text-forest">Early Morning:</span> ${menu.early}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100"><span class="font-bold text-tealbrand">Breakfast:</span> ${menu.breakfast}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100"><span class="font-bold text-tealbrand">Lunch:</span> ${menu.lunch}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100"><span class="font-bold text-amberwarm">Evening Snack:</span> ${menu.snack}</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-100"><span class="font-bold text-forest">Dinner:</span> ${menu.dinner}</div>
+          </div>
+          <div class="mt-3 text-[11px] text-slate-500 bg-slate-50 p-2 rounded-lg">💡 <strong>Tip:</strong> ${menu.tip}</div>
+        </div>
+
+        <div class="pearl-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-forest">🏋️ Scheduled Home Workout</h2>
+            <select onchange="updateDayField(${dayNum}, 'workoutStatus', this.value)" class="input-pearl text-xs font-bold py-1">
+              ${['Completed', 'Planned', 'Rest Taken', 'Missed'].map(st => `<option value="${st}" ${d.workoutStatus === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/60 text-xs space-y-1.5">
+            <div class="font-extrabold text-forest text-sm">${workout.type}</div>
+            <div class="text-slate-700"><strong>Routine:</strong> ${workout.routine}</div>
+            <div class="flex items-center gap-3 pt-1 text-[11px] font-bold text-tealbrand">
+              <span>⏱ ${workout.duration} min</span>
+              <span>🔥 Est. ${workout.burn} kcal</span>
+              <span>📈 ${qInfo.name}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Unified Daily Biometric & Nutrition Logger -->
+      <div class="xl:col-span-7 pearl-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-sm font-extrabold text-forest">📝 Unified Daily Biometric &amp; Nutrition Logger (Day ${dayNum})</h2>
+          <div class="flex items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Total: ${totalKcal} kcal</span>
+            <span class="px-2.5 py-1 rounded-lg ${kcalVar <= 100 ? 'bg-mintsoft text-forest' : 'bg-ambersoft text-amberwarm'}">
+              ${kcalVar >= 0 ? '+' : ''}${kcalVar} vs Target
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Morning Weight (kg)</label>
+            <input type="number" step="0.1" value="${d.weight ?? ''}" onchange="updateDayField(${dayNum}, 'weight', this.value === '' ? null : parseFloat(this.value))" class="input-pearl w-full tabular-nums" placeholder="e.g. 80.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Waist (cm)</label>
+            <input type="number" step="0.1" value="${d.waist ?? ''}" onchange="updateDayField(${dayNum}, 'waist', this.value === '' ? null : parseFloat(this.value))" class="input-pearl w-full tabular-nums" placeholder="e.g. 92.4" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Water (L)</label>
+            <input type="number" step="0.1" value="${d.water}" onchange="updateDayField(${dayNum}, 'water', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Sleep (hrs)</label>
+            <input type="number" step="0.1" value="${d.sleep}" onchange="updateDayField(${dayNum}, 'sleep', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Breakfast (kcal)</label>
+            <input type="number" value="${d.bKcal}" onchange="updateDayField(${dayNum}, 'bKcal', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Lunch (kcal)</label>
+            <input type="number" value="${d.lKcal}" onchange="updateDayField(${dayNum}, 'lKcal', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Snack (kcal)</label>
+            <input type="number" value="${d.sKcal}" onchange="updateDayField(${dayNum}, 'sKcal', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Dinner (kcal)</label>
+            <input type="number" value="${d.dKcal}" onchange="updateDayField(${dayNum}, 'dKcal', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Protein (g)</label>
+            <input type="number" value="${d.protein}" onchange="updateDayField(${dayNum}, 'protein', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Fiber (g)</label>
+            <input type="number" value="${d.fiber}" onchange="updateDayField(${dayNum}, 'fiber', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Added Sugar (g)</label>
+            <input type="number" value="${d.sugar}" onchange="updateDayField(${dayNum}, 'sugar', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Salt (g) → ${sodiumMg}mg Na</label>
+            <input type="number" step="0.1" value="${d.salt}" onchange="updateDayField(${dayNum}, 'salt', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Daily Steps</label>
+            <input type="number" value="${d.steps}" onchange="updateDayField(${dayNum}, 'steps', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Walk/Run Mode</label>
+            <select onchange="updateDayField(${dayNum}, 'walkMode', this.value)" class="input-pearl w-full">
+              ${['Brisk Walk', 'Morning Jog', 'Interval Run', 'Treadmill Walk', 'None'].map(md => `<option value="${md}" ${d.walkMode === md ? 'selected' : ''}>${md}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Distance (km)</label>
+            <input type="number" step="0.1" value="${d.distance}" onchange="updateDayField(${dayNum}, 'distance', parseFloat(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Duration (min)</label>
+            <input type="number" value="${d.duration}" onchange="updateDayField(${dayNum}, 'duration', parseInt(this.value)||0)" class="input-pearl w-full tabular-nums" />
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs font-semibold text-slate-600">
+          <span>🏃 Pace: <strong class="text-forest">${pace} min/km</strong></span>
+          <span>🔥 Est. Active Burn: <strong class="text-amberwarm">${activeBurn} kcal</strong></span>
+          <span>😴 Sleep Quality (1–10): <input type="number" min="0" max="10" value="${d.sleepQuality}" onchange="updateDayField(${dayNum}, 'sleepQuality', parseInt(this.value)||0)" class="w-12 input-pearl py-0.5 px-1.5 text-center" /></span>
+        </div>
+
+        <div class="mt-3">
+          <label class="block text-xs font-bold text-slate-600 mb-1">Daily Notes / Reflections</label>
+          <input type="text" value="${d.notes || ''}" onchange="updateDayField(${dayNum}, 'notes', this.value)" class="input-pearl w-full" placeholder="Energy levels, cravings, sleep quality, or PR notes..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: 365-Day Filterable Log Table -->
+    <div class="pearl-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-forest">365-Day Master Log (Click any row to edit)</h2>
+        <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg text-[11px] font-bold">
+          ${['logged', 'Q1', 'Q2', 'Q3', 'Q4'].map(q => `
+            <button onclick="state.ui.logFilterQ='${q}'; renderModule2Daily(document.getElementById('app-content'))" class="px-2.5 py-1 rounded-md ${filterQ === q ? 'bg-white text-forest shadow-xs' : 'text-slate-500'}">
+              ${q === 'logged' ? 'Logged Only' : q}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-80">
+        <table class="w-full text-xs text-left">
+          <thead class="sticky top-0 bg-white/95 border-b border-teal-900/10 text-slate-500 uppercase text-[11px]">
+            <tr>
+              <th class="py-2 px-2.5">Day</th>
+              <th class="py-2 px-2.5">Date</th>
+              <th class="py-2 px-2.5">Weight</th>
+              <th class="py-2 px-2.5">Calories</th>
+              <th class="py-2 px-2.5">Protein</th>
+              <th class="py-2 px-2.5">Steps</th>
+              <th class="py-2 px-2.5">Water</th>
+              <th class="py-2 px-2.5">Diet</th>
+              <th class="py-2 px-2.5">Workout</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            ${filteredRows.map(r => `
+              <tr onclick="selectDay(${r.day})" class="cursor-pointer hover:bg-emerald-50/60 ${r.day === dayNum ? 'bg-emerald-50/90 font-semibold' : ''}">
+                <td class="py-2 px-2.5 font-bold text-forest">D${r.day}</td>
+                <td class="py-2 px-2.5 text-slate-600">${formatDateShort(addDays(state.controls.startDate, r.day - 1))}</td>
+                <td class="py-2 px-2.5">${r.weight !== null ? r.weight.toFixed(1) + ' kg' : '—'}</td>
+                <td class="py-2 px-2.5">${getDayTotalKcal(r) || '—'}</td>
+                <td class="py-2 px-2.5">${r.protein ? r.protein + 'g' : '—'}</td>
+                <td class="py-2 px-2.5">${r.steps ? r.steps.toLocaleString() : '—'}</td>
+                <td class="py-2 px-2.5">${r.water ? r.water + 'L' : '—'}</td>
+                <td class="py-2 px-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${r.dietStatus === 'Completed' ? 'bg-mintsoft text-forest' : 'bg-slate-100 text-slate-500'}">${r.dietStatus}</span></td>
+                <td class="py-2 px-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${r.workoutStatus === 'Completed' ? 'bg-royalsoft text-royal' : 'bg-slate-100 text-slate-500'}">${r.workoutStatus}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function selectDay(dayNum) {
+  state.ui.selectedDay = dayNum;
+  saveState();
+  renderModule2Daily(document.getElementById('app-content'));
+}
+
+function jumpToLatestLoggedDay() {
+  const logged = state.days.filter(d => d.weight !== null || getDayTotalKcal(d) > 0 || d.steps > 0);
+  selectDay(logged.length ? logged[logged.length - 1].day : 1);
+}
+
+function updateDayField(dayNum, field, val) {
+  state.days[dayNum - 1][field] = val;
+  saveState();
+  renderModule2Daily(document.getElementById('app-content'));
+}
+
+// ============================================================================
+// MODULE 3 — LIFETIME CONTROLS, 11 NUTRITION CALCULATORS & LABS
+// ============================================================================
+function renderModule3Calculators(container) {
+  const sub = state.ui.calcSubTab || 'hub';
+  const tabs = [
+    { id: 'hub', label: 'Profile, Controls & 11-Tool Hub' },
+    { id: 'sim', label: 'What-If Scenario Simulator' },
+    { id: 'bodyfat', label: 'Body Measurements & US Navy Lab' },
+    { id: 'plateau', label: 'Plateau & Metabolic Engine' }
+  ];
+
+  container.innerHTML = `
+    <div class="flex flex-wrap gap-2 mb-5">
+      ${tabs.map(t => `<button onclick="state.ui.calcSubTab='${t.id}'; renderModule3Calculators(document.getElementById('app-content'))" class="subtab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-teal-900/10 ${sub === t.id ? 'active' : 'bg-white/80 text-slate-600 hover:bg-emerald-50'}">${t.label}</button>`).join('')}
+    </div>
+    <div id="calc-sub-body"></div>
+  `;
+
+  const body = document.getElementById('calc-sub-body');
+  if (sub === 'hub') renderCalcHub(body);
+  else if (sub === 'sim') renderCalcSimulator(body);
+  else if (sub === 'bodyfat') renderCalcBodyFat(body);
+  else renderCalcPlateau(body);
+}
+
+function renderCalcHub(body) {
+  const m = computeMetrics();
+  const p = state.profile;
+  const c = state.controls;
+
+  body.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+      <!-- Personal Profile -->
+      <div class="pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">👤 Personal Profile &amp; Metabolic Inputs</h2>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Gender</label>
+            <select onchange="state.profile.gender=this.value; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full">
+              <option ${p.gender==='Male'?'selected':''}>Male</option>
+              <option ${p.gender==='Female'?'selected':''}>Female</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Age (yrs)</label>
+            <input type="number" value="${p.age}" onchange="state.profile.age=parseInt(this.value)||27; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Height (cm)</label>
+            <input type="number" value="${p.heightCm}" onchange="state.profile.heightCm=parseFloat(this.value)||172; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Start Weight (kg)</label>
+            <input type="number" step="0.1" value="${p.startWeight}" onchange="state.profile.startWeight=parseFloat(this.value)||82; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Target Weight (kg)</label>
+            <input type="number" step="0.1" value="${p.targetWeight}" onchange="state.profile.targetWeight=parseFloat(this.value)||75; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Activity Level</label>
+            <select onchange="state.profile.activityMultiplier=parseFloat(this.value); saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full">
+              <option value="1.2" ${p.activityMultiplier===1.2?'selected':''}>Sedentary (1.2)</option>
+              <option value="1.375" ${p.activityMultiplier===1.375?'selected':''}>Lightly Active (1.375)</option>
+              <option value="1.55" ${p.activityMultiplier===1.55?'selected':''}>Moderately Active (1.55)</option>
+              <option value="1.725" ${p.activityMultiplier===1.725?'selected':''}>Very Active (1.725)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Cut Pace (kcal deficit)</label>
+            <select onchange="state.profile.paceDeficit=parseInt(this.value); saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full">
+              <option value="300" ${p.paceDeficit===300?'selected':''}>Mild (-300 kcal)</option>
+              <option value="500" ${p.paceDeficit===500?'selected':''}>Moderate (-500 kcal)</option>
+              <option value="700" ${p.paceDeficit===700?'selected':''}>Aggressive (-700 kcal)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Protein Goal (g/kg target)</label>
+            <select onchange="state.profile.proteinFactor=parseFloat(this.value); saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full">
+              <option value="1.0" ${p.proteinFactor===1.0?'selected':''}>Standard (1.0 g/kg)</option>
+              <option value="1.4" ${p.proteinFactor===1.4?'selected':''}>Fat Loss + Muscle (1.4 g/kg)</option>
+              <option value="1.6" ${p.proteinFactor===1.6?'selected':''}>Athletic Recomp (1.6 g/kg)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perpetual Lifetime Controls -->
+      <div class="pearl-card p-5 border-emerald-200/80">
+        <h2 class="text-sm font-extrabold text-forest mb-3">♾️ Perpetual Lifetime Controls (v9 Engine)</h2>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Cycle Start Date</label>
+            <input type="date" value="${c.startDate}" onchange="state.controls.startDate=this.value; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Active Goal Mode</label>
+            <select onchange="state.controls.goalMode=this.value; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full font-bold text-forest">
+              ${['Fat Loss (Cut)', 'Body Recomposition', 'Weight Maintenance', 'Lean Muscle Gain'].map(gm => `<option ${c.goalMode===gm?'selected':''}>${gm}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Target Cut Horizon (Days)</label>
+            <input type="number" min="30" max="365" value="${c.cutHorizonDays}" onchange="state.controls.cutHorizonDays=parseInt(this.value)||100; saveState(); renderModule3Calculators(document.getElementById('app-content'))" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Year Label</label>
+            <input type="text" value="${c.yearLabel}" onchange="state.controls.yearLabel=this.value; saveState()" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Maintenance Band (± kg)</label>
+            <input type="number" step="0.1" value="${c.maintBandKg}" onchange="state.controls.maintBandKg=parseFloat(this.value)||1.5; saveState()" class="input-pearl w-full" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Monthly Budget Cap (₹)</label>
+            <input type="number" value="${c.monthlyBudgetCap}" onchange="state.controls.monthlyBudgetCap=parseInt(this.value)||3600; saveState()" class="input-pearl w-full" />
+          </div>
+        </div>
+        <div class="mt-3 p-2.5 rounded-xl bg-mintsoft/60 text-[11px] text-forest font-medium">
+          Changing <strong>Cycle Start Date</strong> rolls all 365 dates &amp; 12 budget months automatically. Changing <strong>Active Goal Mode</strong> shifts your daily calorie target instantly!
+        </div>
+      </div>
+    </div>
+
+    <!-- 11-Tool Diagnostic Table + Macro Donut -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div class="xl:col-span-8 pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">🧬 11-Feature Nutrition Diagnostic Hub</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>1. Current BMI (Asia-Pac)</span><strong class="text-tealbrand">${m.bmi} (${m.bmiCat})</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>2. Basal Metabolic Rate (BMR)</span><strong class="text-forest">${m.bmr} kcal</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>3. Maintenance TDEE</span><strong class="text-royal">${m.tdee} kcal</strong></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 flex justify-between"><span>4. Active Target (${c.goalMode})</span><strong class="text-forest">${m.targetKcal} kcal/day</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>5. Daily Protein Target</span><strong class="text-tealbrand">${m.proteinG} g (${Math.round(m.proteinG/3)}g/main meal)</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>6. Daily Carbs / Healthy Fats</span><strong class="text-slate-800">${m.carbG}g C / ${m.fatG}g F</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>7. Daily Fiber Target</span><strong class="text-emerald-700">30–38 g/day</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>8. Added Sugar Cap (WHO)</span><strong class="text-amberwarm">&lt; 25 g/day</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>9. Table Salt / Sodium Cap</span><strong class="text-amberwarm">&lt; 5.0 g (&lt; 2,000 mg Na)</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50 flex justify-between"><span>10. Hydration Goal</span><strong class="text-royal">${(m.currentWeight * 0.04).toFixed(1)} L/day</strong></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 sm:col-span-2 flex justify-between"><span>11. Best Value Vegetarian Protein</span><strong class="text-forest">Soya Chunks — ₹3.0 per 10g pure protein</strong></div>
+        </div>
+      </div>
+
+      <div class="xl:col-span-4 pearl-card p-5 flex flex-col">
+        <h2 class="text-sm font-extrabold text-forest mb-2">Daily Macro Split (kcal)</h2>
+        <div class="h-56 relative flex-1"><canvas id="chart-macro-donut"></canvas></div>
+      </div>
+    </div>
+  `;
+
+  renderChart('chart-macro-donut', {
+    type: 'doughnut',
+    data: {
+      labels: [`Protein (${m.proteinG}g)`, `Carbs (${m.carbG}g)`, `Fats (${m.fatG}g)`],
+      datasets: [{
+        data: [m.proteinG * 4, m.carbG * 4, m.fatG * 9],
+        backgroundColor: ['#0F766E', '#10B981', '#F59E0B'],
+        borderWidth: 2, borderColor: '#FFFFFF'
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+  });
+}
+
+function renderCalcSimulator(body) {
+  const m = computeMetrics();
+  const hDays = state.ui.simHorizon || 100;
+  const toLose = Math.max(0, m.currentWeight - state.profile.targetWeight);
+
+  const strategies = [
+    { name: 'Conservative', kcal: 1800, color: 'border-blue-200 bg-blue-50/40' },
+    { name: 'Balanced (Live Target)', kcal: m.targetKcal, color: 'border-emerald-300 bg-emerald-50/60' },
+    { name: 'Aggressive', kcal: 1400, color: 'border-amber-200 bg-amber-50/40' }
+  ];
+
+  const intakes = [1300, 1400, 1500, 1600, 1700, 1800, 1900];
+  const burns = [100, 200, 300, 400, 500];
+
+  body.innerHTML = `
+    <div class="pearl-card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-sm font-extrabold text-forest">🔮 What-If Scenario Simulator</h2>
+          <p class="text-xs text-slate-500">Adjust Custom Horizon (30–365 days) to forecast fat loss across 3 strategies</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span>Custom Horizon:</span>
+          <input type="range" min="30" max="365" step="5" value="${hDays}" oninput="state.ui.simHorizon=parseInt(this.value); renderCalcSimulator(document.getElementById('calc-sub-body'))" class="accent-tealbrand" />
+          <span class="px-2.5 py-1 rounded-lg bg-mintsoft text-forest tabular-nums">${hDays} Days</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        ${strategies.map(st => {
+          const def = Math.max(0, m.tdee - st.kcal);
+          const loss90 = ((def * 90) / 7700).toFixed(1);
+          const loss180 = ((def * 180) / 7700).toFixed(1);
+          const lossCustom = ((def * hDays) / 7700).toFixed(1);
+          const daysToGoal = def > 0 ? Math.ceil((toLose * 7700) / def) : '∞';
+          return `
+            <div class="p-4 rounded-xl border ${st.color} text-xs space-y-1.5">
+              <div class="font-extrabold text-forest text-sm">${st.name} (${st.kcal} kcal)</div>
+              <div class="text-slate-600">Daily Deficit: <strong>${def} kcal/day</strong></div>
+              <div class="flex justify-between"><span>90-Day Fat Loss:</span><strong class="text-tealbrand">-${loss90} kg</strong></div>
+              <div class="flex justify-between"><span>180-Day Fat Loss:</span><strong class="text-tealbrand">-${loss180} kg</strong></div>
+              <div class="flex justify-between"><span>${hDays}-Day Fat Loss:</span><strong class="text-forest">-${lossCustom} kg</strong></div>
+              <div class="pt-1.5 border-t border-slate-200/70 flex justify-between font-bold"><span>Est. Days to Goal:</span><span class="text-royal">${daysToGoal} days</span></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- 2-Way Sensitivity Matrix -->
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-1">2-Way Fat-Loss Sensitivity Matrix (${hDays}-Day Projection in kg)</h2>
+      <p class="text-xs text-slate-500 mb-3">Rows: Daily Calorie Intake &bull; Columns: Extra Daily Cardio Burn (kcal)</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-center tabular-nums">
+          <thead>
+            <tr class="border-b border-teal-900/10 text-slate-500">
+              <th class="py-2 px-3 text-left">Intake \\ Cardio</th>
+              ${burns.map(b => `<th class="py-2 px-3">+${b} kcal</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${intakes.map(inc => `
+              <tr>
+                <td class="py-2 px-3 text-left font-bold text-forest">${inc} kcal</td>
+                ${burns.map(b => {
+                  const netDef = (m.tdee + b) - inc;
+                  const kg = ((netDef * hDays) / 7700).toFixed(1);
+                  const bg = kg >= 8 ? 'bg-emerald-100 text-forest font-bold' : kg >= 4 ? 'bg-emerald-50 text-tealbrand font-semibold' : 'bg-amber-50 text-amberwarm';
+                  return `<td class="py-2 px-3 ${bg}">${kg > 0 ? '-' + kg : kg} kg</td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderCalcBodyFat(body) {
+  const p = state.profile;
+  const rows = state.measurements.map((ms, idx) => {
+    const bf = calcUSNavyBF(p.gender, p.heightCm, ms.waist, ms.neck, ms.hips);
+    const fatKg = bf !== null && ms.weight ? +(ms.weight * (bf / 100)).toFixed(1) : null;
+    const leanKg = fatKg !== null && ms.weight ? +(ms.weight - fatKg).toFixed(1) : null;
+    const whtr = ms.waist && p.heightCm ? +(ms.waist / p.heightCm).toFixed(2) : null;
+    return { ...ms, idx, bf, fatKg, leanKg, whtr };
+  });
+
+  body.innerHTML = `
+    <div class="pearl-card p-5 mb-5">
+      <h2 class="text-sm font-extrabold text-forest mb-1">📏 14 Monthly Checkpoints &amp; US Navy Body Fat Recomp Lab</h2>
+      <p class="text-xs text-slate-500 mb-3">Edit measurements directly; auto-computes US Navy Body Fat %, Lean Mass, Fat Mass &amp; Waist-to-Height Ratio (Target &lt; 0.50).</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead>
+            <tr class="border-b border-teal-900/10 text-slate-500 uppercase text-[10px]">
+              <th class="py-2 px-2">Checkpoint</th>
+              <th class="py-2 px-2">Wt (kg)</th>
+              <th class="py-2 px-2">Neck (cm)</th>
+              <th class="py-2 px-2">Waist (cm)</th>
+              <th class="py-2 px-2">Hips (cm)</th>
+              <th class="py-2 px-2">WHtR</th>
+              <th class="py-2 px-2">Body Fat %</th>
+              <th class="py-2 px-2">Lean Mass</th>
+              <th class="py-2 px-2">Fat Mass</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => `
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-1.5 px-2 font-bold text-forest">${r.label}</td>
+                <td class="py-1.5 px-2"><input type="number" step="0.1" value="${r.weight ?? ''}" onchange="updateMeasurement(${r.idx},'weight',this.value)" class="input-pearl w-16 py-1 px-1.5" /></td>
+                <td class="py-1.5 px-2"><input type="number" step="0.1" value="${r.neck ?? ''}" onchange="updateMeasurement(${r.idx},'neck',this.value)" class="input-pearl w-16 py-1 px-1.5" /></td>
+                <td class="py-1.5 px-2"><input type="number" step="0.1" value="${r.waist ?? ''}" onchange="updateMeasurement(${r.idx},'waist',this.value)" class="input-pearl w-16 py-1 px-1.5" /></td>
+                <td class="py-1.5 px-2"><input type="number" step="0.1" value="${r.hips ?? ''}" onchange="updateMeasurement(${r.idx},'hips',this.value)" class="input-pearl w-16 py-1 px-1.5" /></td>
+                <td class="py-1.5 px-2 font-semibold ${r.whtr && r.whtr < 0.5 ? 'text-emerald-600' : 'text-amberwarm'}">${r.whtr ?? '—'}</td>
+                <td class="py-1.5 px-2 font-bold text-tealbrand">${r.bf !== null ? r.bf + '%' : '—'}</td>
+                <td class="py-1.5 px-2 font-semibold text-forest">${r.leanKg !== null ? r.leanKg + ' kg' : '—'}</td>
+                <td class="py-1.5 px-2 text-amberwarm">${r.fatKg !== null ? r.fatKg + ' kg' : '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">Lean Body Mass vs. Fat Mass Progression</h2>
+      <div class="h-60 relative"><canvas id="chart-recomp-bar"></canvas></div>
+    </div>
+  `;
+
+  const valid = rows.filter(r => r.leanKg !== null && r.fatKg !== null);
+  renderChart('chart-recomp-bar', {
+    type: 'bar',
+    data: {
+      labels: valid.map(v => v.label),
+      datasets: [
+        { label: 'Lean Mass (kg)', data: valid.map(v => v.leanKg), backgroundColor: '#0F766E', borderRadius: 4 },
+        { label: 'Fat Mass (kg)', data: valid.map(v => v.fatKg), backgroundColor: '#F59E0B', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+  });
+}
+
+function updateMeasurement(idx, field, val) {
+  state.measurements[idx][field] = val === '' ? null : parseFloat(val);
+  saveState();
+  renderCalcBodyFat(document.getElementById('calc-sub-body'));
+}
+
+function renderCalcPlateau(body) {
+  const p = state.profile;
+  const stages = [];
+  for (let w = p.startWeight; w >= p.targetWeight - 2; w -= 2) {
+    const bmr = Math.round(p.gender === 'Male' ? (10 * w + 6.25 * p.heightCm - 5 * p.age + 5) : (10 * w + 6.25 * p.heightCm - 5 * p.age - 161));
+    const tdee = Math.round(bmr * p.activityMultiplier);
+    stages.push({ w: w.toFixed(1), bmr, tdee, cut: Math.max(1200, tdee - p.paceDeficit) });
+  }
+
+  body.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-2">⚙️ Weight-Stage Metabolic Re-Calibration</h2>
+        <p class="text-xs text-slate-500 mb-3">As you lose every 2 kg, your BMR &amp; TDEE drop slightly. Recalibrate here:</p>
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2">Weight Stage</th><th class="py-2">BMR</th><th class="py-2">TDEE</th><th class="py-2">Cut Target</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            ${stages.map(s => `<tr><td class="py-2 font-bold text-forest">${s.w} kg</td><td class="py-2">${s.bmr}</td><td class="py-2 text-royal">${s.tdee}</td><td class="py-2 font-bold text-tealbrand">${s.cut} kcal</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">🚀 4-Step Plateau-Breaker Protocol</h2>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100"><strong>Step 1 — Audit Hidden Oils &amp; Salt:</strong> Measure cooking oil with a teaspoon (1 tsp = 45 kcal) and keep salt &lt; 4.5g for 72 hrs to flush water retention.</div>
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-100"><strong>Step 2 — +2,000 Daily NEAT Steps:</strong> Add a 15-minute post-dinner walk to burn an extra ~110 kcal without spiking hunger.</div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-100"><strong>Step 3 — 48-Hour Maintenance Refeed:</strong> Eat at full TDEE with extra complex carbs (oats, jowar, fruits) to reset leptin &amp; cortisol.</div>
+          <div class="p-3 rounded-xl bg-violet-50 border border-violet-100"><strong>Step 4 — Protein &amp; Sleep Lock:</strong> Hit ≥1.4g/kg protein and 7.5+ hrs sleep for 7 consecutive nights before cutting calories further.</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// MODULE 4 — GUJARATI MENU, RECIPES & INTERACTIVE MEAL BUILDER
+// ============================================================================
+function renderModule4Nutrition(container) {
+  const sub = state.ui.nutSubTab || 'builder';
+  const tabs = [
+    { id: 'builder', label: 'Interactive Meal Builder' },
+    { id: 'gujarati', label: '7-Day Gujarati Menu' },
+    { id: 'recipes', label: 'Budget Recipes & Swaps' },
+    { id: 'fooddb', label: '45-Item Food Database' }
+  ];
+
+  container.innerHTML = `
+    <div class="flex flex-wrap gap-2 mb-5">
+      ${tabs.map(t => `<button onclick="state.ui.nutSubTab='${t.id}'; renderModule4Nutrition(document.getElementById('app-content'))" class="subtab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-teal-900/10 ${sub === t.id ? 'active' : 'bg-white/80 text-slate-600 hover:bg-emerald-50'}">${t.label}</button>`).join('')}
+    </div>
+    <div id="nut-sub-body"></div>
+  `;
+
+  const body = document.getElementById('nut-sub-body');
+  if (sub === 'builder') renderMealBuilder(body);
+  else if (sub === 'gujarati') renderGujaratiMenu(body);
+  else if (sub === 'recipes') renderRecipesAndSwaps(body);
+  else renderFoodDatabase(body);
+}
+
+function renderMealBuilder(body) {
+  const m = computeMetrics();
+  let totKcal = 0, totPro = 0, totCarb = 0, totFat = 0, totFib = 0, totSug = 0, totSod = 0;
+  const rows = state.mealBuilder.map((item, idx) => {
+    const f = FOOD_DATABASE[item.foodIdx] || FOOD_DATABASE[0];
+    const mult = safeNum(item.qty) / 100;
+    const kcal = Math.round(f.kcal * mult);
+    const pro = +(f.pro * mult).toFixed(1);
+    const fib = +(f.fib * mult).toFixed(1);
+    totKcal += kcal; totPro += pro; totCarb += f.carb * mult; totFat += f.fat * mult;
+    totFib += fib; totSug += f.sug * mult; totSod += f.sod * mult;
+    return { ...item, idx, f, kcal, pro, fib };
+  });
+
+  body.innerHTML = `
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div class="xl:col-span-8 pearl-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold text-forest">🥗 Interactive Indian Meal Builder (45 Foods)</h2>
+          <div class="flex gap-2">
+            <button onclick="addMealBuilderRow()" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-forest border border-emerald-200 text-xs font-bold hover:bg-emerald-100">+ Add Food</button>
+            <button onclick="sendMealBuilderToToday(${Math.round(totKcal)}, ${Math.round(totPro)}, ${Math.round(totFib)}, ${Math.round(totSug)})" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-forest to-tealbrand text-white text-xs font-bold hover:opacity-95">Send Totals to Day ${state.ui.selectedDay} Log</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2">Slot</th><th class="py-2">Food Item</th><th class="py-2">Qty (g/ml)</th><th class="py-2">kcal</th><th class="py-2">Pro</th><th class="py-2">Fib</th><th></th></tr></thead>
+            <tbody class="divide-y divide-slate-100 tabular-nums">
+              ${rows.map(r => `
+                <tr>
+                  <td class="py-2 pr-2">
+                    <select onchange="state.mealBuilder[${r.idx}].slot=this.value; saveState()" class="input-pearl py-1 text-xs">
+                      ${['Breakfast', 'Lunch', 'Snack', 'Dinner'].map(s => `<option ${r.slot===s?'selected':''}>${s}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="py-2 pr-2">
+                    <select onchange="state.mealBuilder[${r.idx}].foodIdx=parseInt(this.value); saveState(); renderMealBuilder(document.getElementById('nut-sub-body'))" class="input-pearl py-1 text-xs max-w-[200px]">
+                      ${FOOD_DATABASE.map((fd, fi) => `<option value="${fi}" ${r.foodIdx===fi?'selected':''}>${fd.name}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="py-2 pr-2"><input type="number" value="${r.qty}" onchange="state.mealBuilder[${r.idx}].qty=parseFloat(this.value)||0; saveState(); renderMealBuilder(document.getElementById('nut-sub-body'))" class="input-pearl w-20 py-1" /></td>
+                  <td class="py-2 font-bold text-forest">${r.kcal}</td>
+                  <td class="py-2 font-semibold text-tealbrand">${r.pro}g</td>
+                  <td class="py-2 text-slate-600">${r.fib}g</td>
+                  <td class="py-2"><button onclick="state.mealBuilder.splice(${r.idx},1); saveState(); renderMealBuilder(document.getElementById('nut-sub-body'))" class="text-rose-500 hover:text-rose-700 font-bold">✕</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="xl:col-span-4 pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">Built Totals vs. Daily Target</h2>
+        <div class="grid grid-cols-2 gap-2 text-xs mb-4 tabular-nums">
+          <div class="p-2.5 rounded-xl bg-emerald-50">Calories: <strong class="text-forest">${Math.round(totKcal)} / ${m.targetKcal}</strong></div>
+          <div class="p-2.5 rounded-xl bg-teal-50">Protein: <strong class="text-tealbrand">${totPro.toFixed(1)}g / ${m.proteinG}g</strong></div>
+          <div class="p-2.5 rounded-xl bg-slate-50">Fiber: <strong>${totFib.toFixed(1)}g / 32g</strong></div>
+          <div class="p-2.5 rounded-xl bg-amber-50">Sugar: <strong class="text-amberwarm">${totSug.toFixed(1)}g / 25g</strong></div>
+        </div>
+        <div class="h-48 relative"><canvas id="chart-meal-builder"></canvas></div>
+      </div>
+    </div>
+  `;
+
+  renderChart('chart-meal-builder', {
+    type: 'bar',
+    data: {
+      labels: ['Calories %', 'Protein %', 'Fiber %'],
+      datasets: [{
+        label: '% of Daily Target',
+        data: [Math.round((totKcal / m.targetKcal) * 100), Math.round((totPro / m.proteinG) * 100), Math.round((totFib / 32) * 100)],
+        backgroundColor: ['#1B4332', '#0F766E', '#10B981'], borderRadius: 6
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 130 } } }
+  });
+}
+
+function addMealBuilderRow() {
+  state.mealBuilder.push({ slot: 'Snack', foodIdx: 34, qty: 100 });
+  saveState();
+  renderMealBuilder(document.getElementById('nut-sub-body'));
+}
+
+function sendMealBuilderToToday(kcal, pro, fib, sug) {
+  const d = state.days[state.ui.selectedDay - 1];
+  d.bKcal = Math.round(kcal * 0.25);
+  d.lKcal = Math.round(kcal * 0.35);
+  d.sKcal = Math.round(kcal * 0.15);
+  d.dKcal = kcal - d.bKcal - d.lKcal - d.sKcal;
+  d.protein = pro;
+  d.fiber = fib;
+  d.sugar = sug;
+  d.dietStatus = 'Completed';
+  saveState();
+  showToast(`Sent ${kcal} kcal & ${pro}g protein to Day ${state.ui.selectedDay} Log!`, 'success');
+}
+
+function renderGujaratiMenu(body) {
+  body.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      ${GUJARATI_WEEKLY_MENU.map(m => `
+        <div class="pearl-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-forest text-sm">${m.day}</h3>
+              <span class="px-2 py-0.5 rounded-full bg-mintsoft text-forest text-[11px] font-bold">${m.kcal} kcal &bull; ${m.pro}g Pro</span>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <div><strong>🌅 Early:</strong> ${m.early}</div>
+              <div><strong>🍳 Breakfast:</strong> ${m.breakfast}</div>
+              <div><strong>🍛 Lunch:</strong> ${m.lunch}</div>
+              <div><strong>🍵 Snack:</strong> ${m.snack}</div>
+              <div><strong>🌙 Dinner:</strong> ${m.dinner}</div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-tealbrand font-medium">💡 ${m.tip}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderRecipesAndSwaps(body) {
+  const q = (state.ui.recipeSearch || '').toLowerCase();
+  const mealF = state.ui.recipeMeal || 'All';
+  const filtered = RECIPES_DB.filter(r =>
+    (mealF === 'All' || r.meal === mealF) &&
+    (r.name.toLowerCase().includes(q) || r.region.toLowerCase().includes(q))
+  );
+
+  body.innerHTML = `
+    <div class="pearl-card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-forest">🍲 Smart Budget Indian Recipe Screener (Under ₹45/serving)</h2>
+        <div class="flex flex-wrap gap-2">
+          <input type="text" value="${state.ui.recipeSearch || ''}" oninput="state.ui.recipeSearch=this.value; renderRecipesAndSwaps(document.getElementById('nut-sub-body'))" placeholder="Search recipe or region..." class="input-pearl text-xs" />
+          <select onchange="state.ui.recipeMeal=this.value; renderRecipesAndSwaps(document.getElementById('nut-sub-body'))" class="input-pearl text-xs">
+            ${['All', 'Breakfast', 'Lunch/Dinner', 'Dinner', 'Snack'].map(m => `<option ${mealF===m?'selected':''}>${m}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${filtered.map(r => `
+          <div class="p-3 rounded-xl bg-white/90 border border-teal-900/10 text-xs">
+            <div class="flex justify-between items-start gap-2">
+              <div class="font-bold text-forest">${r.name}</div>
+              <span class="px-2 py-0.5 rounded-full bg-mintsoft text-forest font-bold text-[10px]">₹${r.cost}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${r.meal} &bull; ${r.region} &bull; ⏱ ${r.time} min</div>
+            <div class="mt-2 flex gap-3 font-bold text-[11px] tabular-nums">
+              <span class="text-tealbrand">${r.pro}g Protein</span>
+              <span class="text-slate-600">${r.kcal} kcal</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">🔄 High-Impact Gujarati Food Swaps (Monthly Fat-Loss Impact)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2">Swap Out</th><th class="py-2">Swap In</th><th class="py-2">Saved/Meal</th><th class="py-2">Monthly Fat Saved</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            ${FOOD_SWAPS.map(sw => `
+              <tr>
+                <td class="py-2 text-rose-700">${sw.from}</td>
+                <td class="py-2 font-bold text-forest">${sw.to}</td>
+                <td class="py-2 text-tealbrand font-bold">-${sw.saveKcal} kcal</td>
+                <td class="py-2 font-extrabold text-emerald-700">-${((sw.saveKcal * sw.freqPerMonth) / 7700).toFixed(2)} kg/mo</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFoodDatabase(body) {
+  const q = (state.ui.foodSearch || '').toLowerCase();
+  const list = FOOD_DATABASE.filter(f => f.name.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q))
+    .sort((a, b) => (b.pro / Math.max(1, b.kcal)) - (a.pro / Math.max(1, a.kcal)));
+
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-forest">📚 45-Item Indian Food Database (Sorted by Protein Density)</h2>
+        <input type="text" value="${state.ui.foodSearch || ''}" oninput="state.ui.foodSearch=this.value; renderFoodDatabase(document.getElementById('nut-sub-body'))" placeholder="Search food or category..." class="input-pearl text-xs" />
+      </div>
+      <div class="overflow-x-auto max-h-[520px]">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead class="sticky top-0 bg-white border-b border-teal-900/10 text-slate-500">
+            <tr><th class="py-2 px-2">Food (per 100g)</th><th class="py-2 px-2">Cat</th><th class="py-2 px-2">kcal</th><th class="py-2 px-2">Protein</th><th class="py-2 px-2">Carbs</th><th class="py-2 px-2">Fat</th><th class="py-2 px-2">Fiber</th><th class="py-2 px-2">Pro / 100 kcal</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${list.map(f => {
+              const dens = ((f.pro / Math.max(1, f.kcal)) * 100).toFixed(1);
+              return `
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-2 px-2 font-bold text-forest">${f.name}</td>
+                  <td class="py-2 px-2 text-slate-500">${f.cat}</td>
+                  <td class="py-2 px-2">${f.kcal}</td>
+                  <td class="py-2 px-2 font-bold text-tealbrand">${f.pro}g</td>
+                  <td class="py-2 px-2">${f.carb}g</td>
+                  <td class="py-2 px-2">${f.fat}g</td>
+                  <td class="py-2 px-2">${f.fib}g</td>
+                  <td class="py-2 px-2 font-bold text-emerald-700">${dens}g</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// MODULE 5 — HOME WORKOUTS, EXERCISES, STRENGTH PRs & 18 BADGES
+// ============================================================================
+function renderModule5Workouts(container) {
+  const sub = state.ui.workSubTab || 'split';
+  const tabs = [
+    { id: 'split', label: 'Weekly Split & 12-Drill Mobility' },
+    { id: 'lib', label: 'Exercise Library & MET Burn' },
+    { id: 'prs', label: 'Lifetime Strength PRs' },
+    { id: 'badges', label: '18 Lifetime Badges' }
+  ];
+
+  container.innerHTML = `
+    <div class="flex flex-wrap gap-2 mb-5">
+      ${tabs.map(t => `<button onclick="state.ui.workSubTab='${t.id}'; renderModule5Workouts(document.getElementById('app-content'))" class="subtab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-teal-900/10 ${sub === t.id ? 'active' : 'bg-white/80 text-slate-600 hover:bg-emerald-50'}">${t.label}</button>`).join('')}
+    </div>
+    <div id="work-sub-body"></div>
+  `;
+
+  const body = document.getElementById('work-sub-body');
+  if (sub === 'split') renderWorkSplit(body);
+  else if (sub === 'lib') renderWorkLib(body);
+  else if (sub === 'prs') renderWorkPRs(body);
+  else renderWorkBadges(body);
+}
+
+function renderWorkSplit(body) {
+  body.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+      <div class="lg:col-span-7 pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">🏋️ 7-Day Zero-Equipment Home Workout Split</h2>
+        <div class="space-y-2 text-xs">
+          ${WORKOUT_SPLIT.map(w => `
+            <div class="p-3 rounded-xl bg-white/90 border border-teal-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-forest">${w.day} — <span class="text-tealbrand">${w.type}</span></div>
+                <div class="text-slate-600 mt-0.5">${w.routine}</div>
+              </div>
+              <div class="shrink-0 flex gap-2 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-forest">${w.duration} min</span>
+                <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amberwarm">~${w.burn} kcal</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-3">📈 4-Quarter Annual Periodization</h2>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-mintsoft/60 border border-emerald-200"><strong class="text-forest">Q1 Foundation (Days 1–91):</strong> Master form, 3 sets × 12–15 reps, 60s rest, 8,500+ steps.</div>
+          <div class="p-3 rounded-xl bg-royalsoft/60 border border-blue-200"><strong class="text-royal">Q2 Stamina (Days 92–182):</strong> 4 sets × 15–18 reps, 45s rest, add 1 HIIT finisher weekly.</div>
+          <div class="p-3 rounded-xl bg-violetsoft/60 border border-purple-200"><strong class="text-violetbrand">Q3 Sculpt (Days 183–273):</strong> Tempo reps (3-sec eccentric), unilateral lunges &amp; pike push-ups.</div>
+          <div class="p-3 rounded-xl bg-ambersoft/60 border border-amber-200"><strong class="text-amberwarm">Q4 Peak &amp; Maintenance (Days 274–365):</strong> PR testing, athletic circuits, sustainable lifetime cadence.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">🧘 12-Drill Stretching &amp; Desk-Relief Mobility Guide</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        ${MOBILITY_DRILLS.map(d => `
+          <div class="p-3 rounded-xl bg-white/90 border border-slate-200/80">
+            <div class="font-bold text-forest">${d.name}</div>
+            <div class="text-[11px] text-tealbrand font-semibold mt-0.5">${d.target} &bull; ${d.duration}</div>
+            <div class="text-[11px] text-slate-500 mt-1">${d.benefit}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkLib(body) {
+  const m = computeMetrics();
+  const act = MET_ACTIVITIES[state.ui.metActivityIdx || 0];
+  const dur = state.ui.metDuration || 45;
+  const burnKcal = Math.round((act.met * 3.5 * m.currentWeight / 200) * dur);
+  const fatGrams = (burnKcal / 7.7).toFixed(1);
+
+  body.innerHTML = `
+    <div class="pearl-card p-5 mb-5 bg-gradient-to-r from-white to-emerald-50/50">
+      <h2 class="text-sm font-extrabold text-forest mb-3">🔥 MET Activity Calorie &amp; Fat-Gram Estimator (Linked to ${m.currentWeight} kg)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end text-xs">
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-600 mb-1">Activity</label>
+          <select onchange="state.ui.metActivityIdx=parseInt(this.value); renderWorkLib(document.getElementById('work-sub-body'))" class="input-pearl w-full">
+            ${MET_ACTIVITIES.map((a, i) => `<option value="${i}" ${i === (state.ui.metActivityIdx||0) ? 'selected' : ''}>${a.name} (MET ${a.met})</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Duration (min)</label>
+          <input type="number" value="${dur}" onchange="state.ui.metDuration=parseInt(this.value)||30; renderWorkLib(document.getElementById('work-sub-body'))" class="input-pearl w-full" />
+        </div>
+        <div class="p-2.5 rounded-xl bg-mintsoft text-forest font-extrabold text-center tabular-nums">
+          ${burnKcal} kcal &bull; ~${fatGrams}g fat
+        </div>
+      </div>
+    </div>
+
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">💪 Zero-Equipment Bodyweight Exercise Library</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        ${EXERCISES_LIB.map(ex => `
+          <div class="p-3 rounded-xl bg-white/90 border border-teal-900/10">
+            <div class="flex justify-between items-start">
+              <div class="font-bold text-forest">${ex.name}</div>
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-600">${ex.diff}</span>
+            </div>
+            <div class="text-[11px] text-tealbrand font-semibold mt-0.5">${ex.cat} &bull; ${ex.sets} &bull; ~${ex.kcal10} kcal/10m</div>
+            <div class="text-[11px] text-slate-500 mt-1">${ex.cue}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkPRs(body) {
+  body.innerHTML = `
+    <div class="pearl-card p-5 mb-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">🏆 Lifetime Strength PR Tracker (8 Checkpoints)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead>
+            <tr class="border-b border-teal-900/10 text-slate-500 text-[10px] uppercase">
+              <th class="py-2 px-2">Exercise</th><th class="py-2 px-1">Base</th><th class="py-2 px-1">M1</th><th class="py-2 px-1">Q1</th><th class="py-2 px-1">Half-Yr</th><th class="py-2 px-1">Y1</th><th class="py-2 px-1">Lifetime PR</th><th class="py-2 px-2">Gain %</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${state.strengthPRs.map((s, idx) => {
+              const best = Math.max(safeNum(s.base), safeNum(s.m1), safeNum(s.q1), safeNum(s.hy), safeNum(s.y1), safeNum(s.life));
+              const gain = s.base > 0 ? Math.round(((best - s.base) / s.base) * 100) : 0;
+              return `
+                <tr>
+                  <td class="py-2 px-2 font-bold text-forest">${s.name}</td>
+                  ${['base', 'm1', 'q1', 'hy', 'y1', 'life'].map(f => `
+                    <td class="py-1.5 px-1"><input type="number" value="${s[f] ?? ''}" onchange="state.strengthPRs[${idx}].${f}=this.value===''?null:parseInt(this.value); saveState(); renderWorkPRs(document.getElementById('work-sub-body'))" class="input-pearl w-14 py-1 px-1.5" /></td>
+                  `).join('')}
+                  <td class="py-2 px-2 font-extrabold text-emerald-600">+${gain}%</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">Baseline vs. Lifetime PR Comparison</h2>
+      <div class="h-60 relative"><canvas id="chart-strength-pr"></canvas></div>
+    </div>
+  `;
+
+  renderChart('chart-strength-pr', {
+    type: 'bar',
+    data: {
+      labels: state.strengthPRs.map(s => s.name.split(' (')[0]),
+      datasets: [
+        { label: 'Baseline', data: state.strengthPRs.map(s => safeNum(s.base)), backgroundColor: '#94A3B8', borderRadius: 4 },
+        { label: 'Lifetime PR', data: state.strengthPRs.map(s => Math.max(safeNum(s.base), safeNum(s.m1), safeNum(s.life))), backgroundColor: '#0F766E', borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+}
+
+function renderWorkBadges(body) {
+  const m = computeMetrics();
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-extrabold text-forest">🎖️ 18 Lifetime Achievement Badges</h2>
+        <span class="px-3 py-1 rounded-full bg-mintsoft text-forest text-xs font-extrabold">${m.badgesUnlocked} / 18 Unlocked</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${m.badges.map(b => `
+          <div class="p-3.5 rounded-xl border transition ${b.unlocked ? 'bg-gradient-to-br from-emerald-50 to-white border-emerald-300 shadow-xs' : 'bg-slate-50/70 border-slate-200 opacity-75'}">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${b.icon}</span>
+                <span class="font-extrabold text-xs text-forest">${b.title}</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${b.unlocked ? 'bg-mintsoft text-forest' : 'bg-slate-200 text-slate-600'}">${b.unlocked ? 'UNLOCKED' : Math.round(b.prog) + '%'}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mb-2">${b.desc}</div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${b.unlocked ? 'bg-emerald-500' : 'bg-teal-400'}" style="width:${b.prog}%"></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// MODULE 6 — ANNUAL ANALYTICS, 365-DAY HEATMAP & MULTI-YEAR ARCHIVE
+// ============================================================================
+function renderModule6Analytics(container) {
+  const sub = state.ui.anSubTab || 'rollup';
+  const tabs = [
+    { id: 'rollup', label: '12-Month & 52-Week Rollup' },
+    { id: 'heatmap', label: '6-Pillar Radar & 365-Day Heatmap' },
+    { id: 'archive', label: 'Multi-Year Lifetime Archive' }
+  ];
+
+  container.innerHTML = `
+    <div class="flex flex-wrap gap-2 mb-5">
+      ${tabs.map(t => `<button onclick="state.ui.anSubTab='${t.id}'; renderModule6Analytics(document.getElementById('app-content'))" class="subtab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-teal-900/10 ${sub === t.id ? 'active' : 'bg-white/80 text-slate-600 hover:bg-emerald-50'}">${t.label}</button>`).join('')}
+    </div>
+    <div id="an-sub-body"></div>
+  `;
+
+  const body = document.getElementById('an-sub-body');
+  if (sub === 'rollup') renderAnalyticsRollup(body);
+  else if (sub === 'heatmap') renderAnalyticsHeatmap(body);
+  else renderAnalyticsArchive(body);
+}
+
+function renderAnalyticsRollup(body) {
+  const view = state.ui.rollupView || 'monthly';
+  const m = computeMetrics();
+  const rows = [];
+
+  if (view === 'monthly') {
+    for (let i = 0; i < 12; i++) {
+      const chunk = state.days.slice(i * 30, Math.min(365, (i + 1) * 30));
+      const wts = chunk.map(d => d.weight).filter(v => v !== null);
+      const cals = chunk.map(d => getDayTotalKcal(d)).filter(v => v > 0);
+      const pros = chunk.map(d => safeNum(d.protein)).filter(v => v > 0);
+      const stps = chunk.map(d => safeNum(d.steps)).filter(v => v > 0);
+      const wks = chunk.filter(d => d.workoutStatus === 'Completed').length;
+      const avgCal = cals.length ? Math.round(cals.reduce((a, b) => a + b, 0) / cals.length) : 0;
+      const predLoss = avgCal > 0 ? +(((m.tdee - avgCal) * cals.length) / 7700).toFixed(2) : 0;
+      rows.push({
+        label: formatMonthLabel(state.controls.startDate, i),
+        endWt: wts.length ? wts[wts.length - 1].toFixed(1) + ' kg' : '—',
+        avgCal: avgCal || '—',
+        avgPro: pros.length ? Math.round(pros.reduce((a, b) => a + b, 0) / pros.length) + 'g' : '—',
+        avgSteps: stps.length ? Math.round(stps.reduce((a, b) => a + b, 0) / stps.length).toLocaleString() : '—',
+        wks,
+        predLoss: predLoss ? `-${predLoss} kg` : '—'
+      });
+    }
+  } else {
+    for (let w = 0; w < 52; w++) {
+      const chunk = state.days.slice(w * 7, Math.min(365, (w + 1) * 7));
+      const wts = chunk.map(d => d.weight).filter(v => v !== null);
+      const cals = chunk.map(d => getDayTotalKcal(d)).filter(v => v > 0);
+      const pros = chunk.map(d => safeNum(d.protein)).filter(v => v > 0);
+      const stps = chunk.map(d => safeNum(d.steps)).filter(v => v > 0);
+      const wks = chunk.filter(d => d.workoutStatus === 'Completed').length;
+      const avgCal = cals.length ? Math.round(cals.reduce((a, b) => a + b, 0) / cals.length) : 0;
+      rows.push({
+        label: `Week ${w + 1}`,
+        endWt: wts.length ? wts[wts.length - 1].toFixed(1) + ' kg' : '—',
+        avgCal: avgCal || '—',
+        avgPro: pros.length ? Math.round(pros.reduce((a, b) => a + b, 0) / pros.length) + 'g' : '—',
+        avgSteps: stps.length ? Math.round(stps.reduce((a, b) => a + b, 0) / stps.length).toLocaleString() : '—',
+        wks,
+        predLoss: avgCal > 0 ? `-${(((m.tdee - avgCal) * cals.length) / 7700).toFixed(2)} kg` : '—'
+      });
+    }
+  }
+
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-forest">📊 ${view === 'monthly' ? '12-Month Annual Rollup & Energy Balance' : '52-Week Granular Rollup'}</h2>
+        <div class="flex gap-1 bg-slate-100 p-1 rounded-lg text-xs font-bold">
+          <button onclick="state.ui.rollupView='monthly'; renderAnalyticsRollup(document.getElementById('an-sub-body'))" class="px-3 py-1 rounded-md ${view==='monthly'?'bg-white text-forest shadow-xs':'text-slate-500'}">12 Months</button>
+          <button onclick="state.ui.rollupView='weekly'; renderAnalyticsRollup(document.getElementById('an-sub-body'))" class="px-3 py-1 rounded-md ${view==='weekly'?'bg-white text-forest shadow-xs':'text-slate-500'}">52 Weeks</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-[500px]">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead class="sticky top-0 bg-white border-b border-teal-900/10 text-slate-500">
+            <tr><th class="py-2 px-2">Period</th><th class="py-2 px-2">End Weight</th><th class="py-2 px-2">Avg kcal</th><th class="py-2 px-2">Avg Protein</th><th class="py-2 px-2">Avg Steps</th><th class="py-2 px-2">Workouts</th><th class="py-2 px-2">Predicted Fat Loss</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => `
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-2 px-2 font-bold text-forest">${r.label}</td>
+                <td class="py-2 px-2 font-semibold">${r.endWt}</td>
+                <td class="py-2 px-2">${r.avgCal}</td>
+                <td class="py-2 px-2 text-tealbrand">${r.avgPro}</td>
+                <td class="py-2 px-2">${r.avgSteps}</td>
+                <td class="py-2 px-2">${r.wks}</td>
+                <td class="py-2 px-2 font-bold text-emerald-700">${r.predLoss}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderAnalyticsHeatmap(body) {
+  const m = computeMetrics();
+  const logged = state.days.filter(d => d.weight !== null || getDayTotalKcal(d) > 0 || d.steps > 0);
+  const n = Math.max(1, logged.length);
+  const pct = (fn) => Math.round((logged.filter(fn).length / n) * 100);
+
+  const radarData = [
+    pct(d => d.dietStatus === 'Completed'),
+    pct(d => safeNum(d.protein) >= 75),
+    pct(d => safeNum(d.fiber) >= 30),
+    pct(d => safeNum(d.water) >= 3.0),
+    pct(d => safeNum(d.sleep) >= 7.5),
+    pct(d => safeNum(d.steps) >= 8500)
+  ];
+
+  const tileColor = (score, isLogged) => {
+    if (!isLogged) return 'bg-slate-200/70';
+    if (score >= 5) return 'bg-forest';
+    if (score === 4) return 'bg-emerald-500';
+    if (score === 3) return 'bg-emerald-300';
+    return 'bg-amber-300';
+  };
+
+  body.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+      <div class="lg:col-span-5 pearl-card p-5">
+        <h2 class="text-sm font-extrabold text-forest mb-2">🕸️ 6-Pillar Habit Compliance Radar (%)</h2>
+        <div class="h-64 relative"><canvas id="chart-habit-radar"></canvas></div>
+      </div>
+
+      <div class="lg:col-span-7 pearl-card p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-forest mb-1">🟩 365-Day Perpetual Habit Heatmap</h2>
+          <p class="text-xs text-slate-500 mb-3">Hover any day tile to inspect; click any tile to jump straight to that day in the Daily Logger.</p>
+          <div class="overflow-x-auto pb-2">
+            <div class="heatmap-grid">
+              ${state.days.map(d => {
+                const isLog = d.weight !== null || getDayTotalKcal(d) > 0 || d.steps > 0;
+                const sc = getDayHabitScore(d, m);
+                const dt = formatDateShort(addDays(state.controls.startDate, d.day - 1));
+                return `<div onclick="state.ui.selectedDay=${d.day}; setActiveModule('daily')" title="Day ${d.day} (${dt}) — Habit Score: ${isLog ? sc + '/5' : 'Not Logged'}" class="heatmap-tile ${tileColor(sc, isLog)}"></div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500 pt-2">
+          <span>Less</span>
+          <span class="w-3 h-3 rounded-xs bg-slate-200"></span>
+          <span class="w-3 h-3 rounded-xs bg-amber-300"></span>
+          <span class="w-3 h-3 rounded-xs bg-emerald-300"></span>
+          <span class="w-3 h-3 rounded-xs bg-emerald-500"></span>
+          <span class="w-3 h-3 rounded-xs bg-forest"></span>
+          <span>5/5 Perfect Day</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  renderChart('chart-habit-radar', {
+    type: 'radar',
+    data: {
+      labels: ['Diet Done', 'Protein ≥75g', 'Fiber ≥30g', 'Water ≥3L', 'Sleep ≥7.5h', 'Steps ≥8.5k'],
+      datasets: [{
+        label: 'Compliance %',
+        data: radarData,
+        backgroundColor: 'rgba(16, 185, 129, 0.22)',
+        borderColor: '#0F766E',
+        pointBackgroundColor: '#1B4332',
+        borderWidth: 2
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25 } } }, plugins: { legend: { display: false } } }
+  });
+}
+
+function renderAnalyticsArchive(body) {
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-sm font-extrabold text-forest">🏛️ Multi-Year Lifetime Archive (Years 1–10)</h2>
+          <p class="text-xs text-slate-500">Store closed annual snapshots inside your workbook forever.</p>
+        </div>
+        <button onclick="openRolloverModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-forest to-tealbrand text-white text-xs font-bold shadow-sm hover:opacity-95">
+          + Close Current Year &amp; Start Next Year
+        </button>
+      </div>
+      ${state.archive.length === 0 ? `
+        <div class="p-8 text-center rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">
+          No closed years archived yet. When you complete <strong>${state.controls.yearLabel}</strong>, click <strong>"Close Current Year &amp; Start Next Year"</strong> to archive your full annual summary here!
+        </div>
+      ` : `
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left tabular-nums">
+            <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2">Year</th><th class="py-2">Date Range</th><th class="py-2">Mode</th><th class="py-2">Start → End Wt</th><th class="py-2">Workouts</th><th class="py-2">Total Steps</th><th class="py-2">Annual Spend</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.archive.map(a => `
+                <tr>
+                  <td class="py-2 font-bold text-forest">${a.yearLabel}</td>
+                  <td class="py-2 text-slate-600">${a.dateRange}</td>
+                  <td class="py-2">${a.goalMode}</td>
+                  <td class="py-2 font-bold text-tealbrand">${a.startWeight} → ${a.endWeight} kg</td>
+                  <td class="py-2">${a.workouts}</td>
+                  <td class="py-2">${a.totalSteps.toLocaleString()}</td>
+                  <td class="py-2">₹${a.annualSpend.toLocaleString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// ============================================================================
+// MODULE 7 — ANNUAL ₹3K–₹4K BUDGET, GROCERY & PROTEIN COST
+// ============================================================================
+function renderModule7Budget(container) {
+  const sub = state.ui.budSubTab || 'annual';
+  const tabs = [
+    { id: 'annual', label: '12-Month Annual Budget' },
+    { id: 'grocery', label: '30-Item Weekly Grocery' },
+    { id: 'protein', label: '19-Source Protein Cost ₹' }
+  ];
+
+  container.innerHTML = `
+    <div class="flex flex-wrap gap-2 mb-5">
+      ${tabs.map(t => `<button onclick="state.ui.budSubTab='${t.id}'; renderModule7Budget(document.getElementById('app-content'))" class="subtab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-teal-900/10 ${sub === t.id ? 'active' : 'bg-white/80 text-slate-600 hover:bg-emerald-50'}">${t.label}</button>`).join('')}
+    </div>
+    <div id="bud-sub-body"></div>
+  `;
+
+  const body = document.getElementById('bud-sub-body');
+  if (sub === 'annual') renderBudgetAnnual(body);
+  else if (sub === 'grocery') renderBudgetGrocery(body);
+  else renderBudgetProtein(body);
+}
+
+function renderBudgetAnnual(body) {
+  const cap = safeNum(state.controls.monthlyBudgetCap, 3600);
+  const annualSpend = state.budgetMonths.reduce((s, b) => s + safeNum(b.staples) + safeNum(b.fresh), 0);
+  const annualCap = cap * 12;
+
+  body.innerHTML = `
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div class="xl:col-span-7 pearl-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold text-forest">💰 12-Month Annual Diet Budget Tracker</h2>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span>Monthly Cap (₹):</span>
+            <input type="number" value="${cap}" onchange="state.controls.monthlyBudgetCap=parseInt(this.value)||3600; saveState(); renderBudgetAnnual(document.getElementById('bud-sub-body'))" class="input-pearl w-24 py-1" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left tabular-nums">
+            <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2">Month</th><th class="py-2">Staples/Dals (₹)</th><th class="py-2">Fresh/Dairy (₹)</th><th class="py-2">Total (₹)</th><th class="py-2">Status</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.budgetMonths.map((b, i) => {
+                const tot = safeNum(b.staples) + safeNum(b.fresh);
+                const status = tot === 0 ? 'Planned' : tot <= cap ? 'Within Band' : 'Over Cap';
+                return `
+                  <tr>
+                    <td class="py-1.5 font-bold text-forest">${formatMonthLabel(state.controls.startDate, i)}</td>
+                    <td class="py-1.5"><input type="number" value="${b.staples}" onchange="state.budgetMonths[${i}].staples=parseInt(this.value)||0; saveState(); renderBudgetAnnual(document.getElementById('bud-sub-body'))" class="input-pearl w-20 py-1" /></td>
+                    <td class="py-1.5"><input type="number" value="${b.fresh}" onchange="state.budgetMonths[${i}].fresh=parseInt(this.value)||0; saveState(); renderBudgetAnnual(document.getElementById('bud-sub-body'))" class="input-pearl w-20 py-1" /></td>
+                    <td class="py-1.5 font-bold">₹${tot.toLocaleString()}</td>
+                    <td class="py-1.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${status==='Within Band'?'bg-mintsoft text-forest':status==='Over Cap'?'bg-rose-100 text-rose-700':'bg-slate-100 text-slate-500'}">${status}</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="xl:col-span-5 pearl-card p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-forest mb-3">Annual Spend vs. Cap</h2>
+          <div class="grid grid-cols-2 gap-3 mb-4 text-xs tabular-nums">
+            <div class="p-3 rounded-xl bg-emerald-50">YTD Spend: <strong class="block text-base text-forest">₹${annualSpend.toLocaleString()}</strong></div>
+            <div class="p-3 rounded-xl bg-blue-50">Annual Cap: <strong class="block text-base text-royal">₹${annualCap.toLocaleString()}</strong></div>
+          </div>
+        </div>
+        <div class="h-64 relative"><canvas id="chart-annual-budget"></canvas></div>
+      </div>
+    </div>
+  `;
+
+  renderChart('chart-annual-budget', {
+    type: 'bar',
+    data: {
+      labels: state.budgetMonths.map((_, i) => formatMonthLabel(state.controls.startDate, i).split(' ')[0]),
+      datasets: [
+        { label: 'Actual Spend (₹)', data: state.budgetMonths.map(b => safeNum(b.staples) + safeNum(b.fresh)), backgroundColor: '#0F766E', borderRadius: 4 },
+        { label: 'Budget Cap (₹)', data: state.budgetMonths.map(() => cap), type: 'line', borderColor: '#B45309', borderDash: [5, 5], pointRadius: 0 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+}
+
+function renderBudgetGrocery(body) {
+  const weeklyTot = state.groceries.reduce((s, g) => s + safeNum(g.qty) * safeNum(g.price), 0);
+  const monthlyTot = Math.round(weeklyTot * 4.3);
+
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-forest">🛒 30-Item Weekly Indian Grocery Calculator</h2>
+        <div class="flex gap-2 text-xs font-extrabold tabular-nums">
+          <span class="px-3 py-1 rounded-xl bg-emerald-50 text-forest">Weekly: ₹${Math.round(weeklyTot).toLocaleString()}</span>
+          <span class="px-3 py-1 rounded-xl bg-mintsoft text-forest">Monthly (×4.3): ₹${monthlyTot.toLocaleString()}</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-[520px]">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead class="sticky top-0 bg-white border-b border-teal-900/10 text-slate-500">
+            <tr><th class="py-2 px-2">Item</th><th class="py-2 px-2">Category</th><th class="py-2 px-2">Weekly Qty</th><th class="py-2 px-2">Unit Price (₹)</th><th class="py-2 px-2">Weekly ₹</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${state.groceries.map((g, i) => `
+              <tr>
+                <td class="py-1.5 px-2 font-bold text-forest">${g.item}</td>
+                <td class="py-1.5 px-2 text-slate-500">${g.cat}</td>
+                <td class="py-1.5 px-2"><input type="number" step="0.05" value="${g.qty}" onchange="state.groceries[${i}].qty=parseFloat(this.value)||0; saveState(); renderBudgetGrocery(document.getElementById('bud-sub-body'))" class="input-pearl w-20 py-1" /> ${g.unit}</td>
+                <td class="py-1.5 px-2"><input type="number" value="${g.price}" onchange="state.groceries[${i}].price=parseFloat(this.value)||0; saveState(); renderBudgetGrocery(document.getElementById('bud-sub-body'))" class="input-pearl w-20 py-1" /></td>
+                <td class="py-1.5 px-2 font-bold text-tealbrand">₹${Math.round(safeNum(g.qty) * safeNum(g.price))}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderBudgetProtein(body) {
+  const ranked = state.proteinSources.map((s, idx) => {
+    const pureProG = (safeNum(s.packG) * safeNum(s.proPct)) / 100;
+    const rsPer100g = pureProG > 0 ? +(safeNum(s.price) / (pureProG / 100)).toFixed(1) : 0;
+    const rsPer10g = +(rsPer100g / 10).toFixed(1);
+    const tier = rsPer10g <= 6 ? 'Ultra Budget' : rsPer10g <= 12 ? 'Best Value' : rsPer10g <= 25 ? 'Moderate' : 'Premium';
+    return { ...s, idx, rsPer100g, rsPer10g, tier };
+  }).sort((a, b) => a.rsPer10g - b.rsPer10g);
+
+  body.innerHTML = `
+    <div class="pearl-card p-5">
+      <h2 class="text-sm font-extrabold text-forest mb-3">🥇 19-Source Vegetarian Protein Cost Efficiency Ranker (Sorted by ₹ / 10g Protein)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left tabular-nums">
+          <thead><tr class="border-b border-teal-900/10 text-slate-500"><th class="py-2 px-2">Rank</th><th class="py-2 px-2">Source</th><th class="py-2 px-2">Pack (g)</th><th class="py-2 px-2">Price (₹)</th><th class="py-2 px-2">Protein %</th><th class="py-2 px-2">₹ / 10g Pro</th><th class="py-2 px-2">Value Tier</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            ${ranked.map((r, rankIdx) => `
+              <tr class="hover:bg-emerald-50/40">
+                <td class="py-2 px-2 font-bold text-slate-400">#${rankIdx + 1}</td>
+                <td class="py-2 px-2 font-bold text-forest">${r.name}</td>
+                <td class="py-2 px-2">${r.packG}g</td>
+                <td class="py-2 px-2">₹${r.price}</td>
+                <td class="py-2 px-2 font-semibold text-tealbrand">${r.proPct}%</td>
+                <td class="py-2 px-2 font-extrabold text-forest">₹${r.rsPer10g}</td>
+                <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.tier==='Ultra Budget'?'bg-mintsoft text-forest':r.tier==='Best Value'?'bg-royalsoft text-royal':r.tier==='Moderate'?'bg-ambersoft text-amberwarm':'bg-violetsoft text-violetbrand'}">${r.tier}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ----------------------------------------------------------------------------
+// 8. INITIALIZATION
+// ----------------------------------------------------------------------------
+
+window.onload = function() {
+  document.getElementById('btn-mobile-drawer').addEventListener('click', () => {
+    document.getElementById('mobile-drawer-overlay').classList.remove('hidden');
+  });
+  renderNavigation();
+  renderApp();
+};
+</script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
+```
